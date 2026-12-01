@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model Atlas — LLM Pricing &amp; Benchmarks</title>
+  <meta name="description" content="Clean static reference for OpenRouter LLM token pricing, provider precision, price history, and benchmarks." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title-row">
+          <h1>Model Atlas</h1>
+          <span id="meta-updated" class="meta-pill">Loading data…</span>
+        </div>
+        <p class="brand-subtitle">
+          LLM pricing per 1M tokens, provider precision, price history &amp; benchmarks
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-export-watchlist" type="button" class="btn-subtle" title="Export your current Favorites list for watchlist.toml">
+          Export watchlist.toml
+        </button>
+        <button id="btn-theme" type="button" class="btn-subtle" aria-label="Toggle color theme">
+          Light mode
+        </button>
+      </div>
+    </header>
+
+    <div id="warning-banner" class="warning-banner" hidden></div>
+
+    <section class="controls-panel" aria-label="Filtering and view controls">
+      <div class="controls-row controls-primary">
+        <div class="tier-tabs" role="tablist" aria-label="Model list tier">
+          <button type="button" role="tab" data-tier="favorite" class="tier-tab active" aria-selected="true">
+            Favorites <span id="count-favorite" class="tab-count">0</span>
+          </button>
+          <button type="button" role="tab" data-tier="alternative" class="tier-tab" aria-selected="false">
+            Alternatives <span id="count-alternative" class="tab-count">0</span>
+          </button>
+          <button type="button" role="tab" data-tier="tracked" class="tier-tab" aria-selected="false">
+            All Tracked <span id="count-tracked" class="tab-count">0</span>
+          </button>
+          <button id="tab-all-openrouter" type="button" role="tab" data-tier="all" class="tier-tab" aria-selected="false" hidden>
+            All Catalog <span id="count-all" class="tab-count">0</span>
+          </button>
+        </div>
+
+        <div class="search-wrap">
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Filter by model, slug, or provider…  ( / )"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+      </div>
+
+      <div class="controls-row controls-secondary">
+        <div class="select-group">
+          <label class="control-field">
+            <span>Author</span>
+            <select id="filter-author">
+              <option value="">All authors</option>
+            </select>
+          </label>
+
+          <label class="control-field">
+            <span>Context</span>
+            <select id="filter-context">
+              <option value="0">Any context</option>
+              <option value="128000">128K+</option>
+              <option value="200000">200K+</option>
+              <option value="500000">500K+</option>
+              <option value="1000000">1M+</option>
+            </select>
+          </label>
+
+          <label class="control-field">
+            <span>Blended profile</span>
+            <select id="select-profile">
+              <option value="balanced_75_25">Balanced (75 / 25)</option>
+              <option value="chat_50_50">Chat (50 / 50)</option>
+              <option value="agentic_cached">Agentic (80% cached)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="toggle-pills" role="group" aria-label="Capability filters">
+          <label class="pill-toggle">
+            <input type="checkbox" id="chk-zdr" />
+            <span>ZDR</span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="chk-caching" />
+            <span>Caching</span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="chk-vision" />
+            <span>Vision</span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="chk-safe-quant" />
+            <span>No fp4/int4 risk</span>
+          </label>
+          <label class="pill-toggle">
+            <input type="checkbox" id="chk-price-changed" />
+            <span>Price changed</span>
+          </label>
+          <button id="btn-reset-filters" type="button" class="btn-link" hidden>Reset filters</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="results-bar">
+      <span id="results-summary">0 models</span>
+      <span class="results-hint">Click any column header to sort · Click a row for price history &amp; providers</span>
+    </div>
+
+    <main class="table-container">
+      <table id="models-table" class="models-table">
+        <thead>
+          <tr id="table-head-row">
+            <!-- Populated dynamically by app.js -->
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr>
+            <td colspan="10" class="empty-cell">Loading model catalog…</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer class="footer">
+      <div id="footer-sources" class="footer-sources">
+        Data sourced from OpenRouter API. Prices in USD per 1,000,000 tokens.
+      </div>
+      <div id="footer-overrides" class="footer-overrides" hidden>
+        <span id="overrides-label">Local star overrides active</span>
+        <button id="btn-clear-stars" type="button" class="btn-link">Reset to repo defaults</button>
+      </div>
+    </footer>
+  </div>
+
+  <dialog id="watchlist-dialog" class="modal">
+    <div class="modal-header">
+      <h2>Export <code>[favorites]</code> for <code>watchlist.toml</code></h2>
+      <button id="btn-close-dialog" type="button" class="btn-subtle">Close</button>
+    </div>
+    <p class="modal-desc">
+      Paste this block into <code>watchlist.toml</code> in your repository to persist your starred shortlist across devices.
+    </p>
+    <pre id="watchlist-toml-preview" class="code-block"></pre>
+    <div class="modal-actions">
+      <button id="btn-copy-toml" type="button" class="btn-primary">Copy TOML</button>
+      <span id="copy-feedback" class="copy-feedback" hidden>Copied to clipboard</span>
+    </div>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

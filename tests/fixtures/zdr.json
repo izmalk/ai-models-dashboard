@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "name": "Anthropic | anthropic/claude-sonnet-4",
+      "model_id": "anthropic/claude-sonnet-4",
+      "provider_name": "Anthropic",
+      "safety_retention": false
+    },
+    {
+      "name": "Azure | openai/gpt-4.1",
+      "model_id": "openai/gpt-4.1",
+      "provider_name": "Azure",
+      "safety_retention": false
+    },
+    {
+      "name": "NonStrict | deepseek/deepseek-r1",
+      "model_id": "deepseek/deepseek-r1",
+      "provider_name": "SomeHost",
+      "safety_retention": true
+    }
+  ]
+}

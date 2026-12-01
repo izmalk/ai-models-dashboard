@@ -1,0 +1,275 @@
+{
+  "$defs": {
+    "ModelPriceHistory": {
+      "additionalProperties": false,
+      "description": "Per-model change-only price timeline keyed on canonical_slug.",
+      "properties": {
+        "canonical_slug": {
+          "title": "Canonical Slug",
+          "type": "string"
+        },
+        "first_seen": {
+          "format": "date",
+          "title": "First Seen",
+          "type": "string"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "$ref": "#/$defs/PricePoint"
+          },
+          "title": "Points",
+          "type": "array"
+        }
+      },
+      "required": [
+        "canonical_slug",
+        "model_id",
+        "model_name",
+        "first_seen"
+      ],
+      "title": "ModelPriceHistory",
+      "type": "object"
+    },
+    "PriceChangeEvent": {
+      "additionalProperties": false,
+      "description": "Flat chronological price change event derived from change-only series.",
+      "properties": {
+        "blended_change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blended Change Pct"
+        },
+        "canonical_slug": {
+          "title": "Canonical Slug",
+          "type": "string"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "event_type": {
+          "$ref": "#/$defs/PriceChangeEventType"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "model_name": {
+          "title": "Model Name",
+          "type": "string"
+        },
+        "new_blended_75_25_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Blended 75 25 Per 1M"
+        },
+        "new_completion_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Completion Per 1M"
+        },
+        "new_prompt_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "New Prompt Per 1M"
+        },
+        "previous_blended_75_25_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Blended 75 25 Per 1M"
+        },
+        "previous_completion_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Completion Per 1M"
+        },
+        "previous_date": {
+          "format": "date",
+          "title": "Previous Date",
+          "type": "string"
+        },
+        "previous_prompt_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Prompt Per 1M"
+        }
+      },
+      "required": [
+        "date",
+        "previous_date",
+        "canonical_slug",
+        "model_id",
+        "model_name",
+        "event_type"
+      ],
+      "title": "PriceChangeEvent",
+      "type": "object"
+    },
+    "PriceChangeEventType": {
+      "description": "Classification of a recorded price transition.",
+      "enum": [
+        "price_decrease",
+        "price_increase",
+        "became_free",
+        "became_paid"
+      ],
+      "title": "PriceChangeEventType",
+      "type": "string"
+    },
+    "PricePoint": {
+      "additionalProperties": false,
+      "description": "Change-only historical price checkpoint for a tracked model.",
+      "properties": {
+        "blended_75_25_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blended 75 25 Per 1M"
+        },
+        "completion_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completion Per 1M"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "input_cache_read_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Cache Read Per 1M"
+        },
+        "prompt_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Per 1M"
+        }
+      },
+      "required": [
+        "date"
+      ],
+      "title": "PricePoint",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Root schema for dist/data/history.json and persistent data-branch state.",
+  "properties": {
+    "events": {
+      "items": {
+        "$ref": "#/$defs/PriceChangeEvent"
+      },
+      "title": "Events",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "series": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ModelPriceHistory"
+      },
+      "title": "Series",
+      "type": "object"
+    },
+    "updated_date": {
+      "format": "date",
+      "title": "Updated Date",
+      "type": "string"
+    }
+  },
+  "required": [
+    "updated_date"
+  ],
+  "title": "HistoryDocument",
+  "type": "object"
+}

@@ -1,0 +1,96 @@
+name: Build and Deploy Model Atlas
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-and-data"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Test, Build Catalog & Deploy Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Run offline test suite
+        run: uv run pytest
+
+      - name: Checkout or initialize orphan data branch in .state
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git ls-remote --exit-code --heads origin data >/dev/null 2>&1; then
+            git clone --depth 1 --branch data --single-branch \
+              "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .state
+          else
+            mkdir -p .state
+            git -C .state init
+            git -C .state checkout --orphan data
+            git -C .state remote add origin \
+              "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+
+      - name: Build static data and assemble dist/
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          rm -rf dist
+          mkdir -p dist/data
+          cp -R frontend/. dist/
+          touch dist/.nojekyll
+          uv run model-atlas build \
+            --watchlist watchlist.toml \
+            --state-dir .state \
+            --out-dir dist/data
+
+      - name: Persist history.json to data branch if changed
+        run: |
+          git -C .state config user.name "github-actions[bot]"
+          git -C .state config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f .state/history.json ]; then
+            git -C .state add history.json
+          fi
+          if ! git -C .state diff --cached --quiet; then
+            git -C .state commit -m "chore(data): update price history ($(date -u +%Y-%m-%d))"
+            git -C .state push -u origin data
+          else
+            echo "No model price changes detected; skipping data branch commit."
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

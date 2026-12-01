@@ -1,0 +1,884 @@
+{
+  "$defs": {
+    "BenchmarkScore": {
+      "additionalProperties": false,
+      "description": "Single attributed benchmark evaluation score.",
+      "properties": {
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "dimension": {
+          "description": "Normalized dimension key (e.g. intelligence, coding, gpqa, arena_elo).",
+          "title": "Dimension",
+          "type": "string"
+        },
+        "higher_is_better": {
+          "default": true,
+          "title": "Higher Is Better",
+          "type": "boolean"
+        },
+        "is_primary": {
+          "default": true,
+          "title": "Is Primary",
+          "type": "boolean"
+        },
+        "metric_name": {
+          "description": "Original metric label from the benchmark provider.",
+          "title": "Metric Name",
+          "type": "string"
+        },
+        "score": {
+          "description": "Numeric evaluation score.",
+          "title": "Score",
+          "type": "number"
+        },
+        "source": {
+          "description": "Benchmark source identifier.",
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dimension",
+        "metric_name",
+        "score",
+        "source"
+      ],
+      "title": "BenchmarkScore",
+      "type": "object"
+    },
+    "CatalogModel": {
+      "additionalProperties": false,
+      "description": "Complete analytical record for a single model in catalog.json.",
+      "properties": {
+        "author": {
+          "description": "Model creator namespace prefix.",
+          "title": "Author",
+          "type": "string"
+        },
+        "benchmarks": {
+          "$ref": "#/$defs/ModelBenchmarks"
+        },
+        "canonical_slug": {
+          "description": "Immutable checkpoint/version slug used for joins and history.",
+          "title": "Canonical Slug",
+          "type": "string"
+        },
+        "capabilities": {
+          "$ref": "#/$defs/ModelCapabilities"
+        },
+        "cost_profiles": {
+          "$ref": "#/$defs/CostProfiles"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Model release timestamp reported by OpenRouter.",
+          "title": "Created At"
+        },
+        "flags": {
+          "$ref": "#/$defs/ModelFlags"
+        },
+        "id": {
+          "description": "Routable OpenRouter model identifier.",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "description": "Human-readable model display name.",
+          "title": "Name",
+          "type": "string"
+        },
+        "price_delta": {
+          "$ref": "#/$defs/PriceDeltaSummary"
+        },
+        "pricing": {
+          "$ref": "#/$defs/NormalizedPricing"
+        },
+        "providers": {
+          "$ref": "#/$defs/ProviderSummary"
+        },
+        "tier": {
+          "$ref": "#/$defs/ModelTier",
+          "description": "Curated tier from watchlist.toml (favorite, alternative, untracked)."
+        }
+      },
+      "required": [
+        "canonical_slug",
+        "id",
+        "name",
+        "author",
+        "tier",
+        "flags",
+        "capabilities",
+        "pricing",
+        "cost_profiles"
+      ],
+      "title": "CatalogModel",
+      "type": "object"
+    },
+    "CatalogSummary": {
+      "additionalProperties": false,
+      "description": "Aggregate statistics across catalog.json for instant UI header rendering.",
+      "properties": {
+        "alternatives_count": {
+          "title": "Alternatives Count",
+          "type": "integer"
+        },
+        "authors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Authors",
+          "type": "array"
+        },
+        "benchmark_dimensions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Benchmark Dimensions",
+          "type": "array"
+        },
+        "favorites_count": {
+          "title": "Favorites Count",
+          "type": "integer"
+        },
+        "paid_chat_models": {
+          "title": "Paid Chat Models",
+          "type": "integer"
+        },
+        "quantization_risk_count": {
+          "title": "Quantization Risk Count",
+          "type": "integer"
+        },
+        "total_models": {
+          "title": "Total Models",
+          "type": "integer"
+        },
+        "zdr_models_count": {
+          "title": "Zdr Models Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total_models",
+        "favorites_count",
+        "alternatives_count",
+        "paid_chat_models",
+        "zdr_models_count",
+        "quantization_risk_count"
+      ],
+      "title": "CatalogSummary",
+      "type": "object"
+    },
+    "CostProfiles": {
+      "additionalProperties": false,
+      "description": "Blended USD per 1M token rates across standard usage profiles.",
+      "properties": {
+        "agentic_cached": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "80% cached read (fallback to uncached input) + 10% input + 10% output.",
+          "title": "Agentic Cached"
+        },
+        "agentic_used_cache_fallback": {
+          "default": false,
+          "description": "True when input_cache_read was absent and fell back to uncached prompt rate.",
+          "title": "Agentic Used Cache Fallback",
+          "type": "boolean"
+        },
+        "balanced_75_25": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "75% uncached input + 25% output (USD / 1M tokens).",
+          "title": "Balanced 75 25"
+        },
+        "chat_50_50": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "50% uncached input + 50% output (USD / 1M tokens).",
+          "title": "Chat 50 50"
+        }
+      },
+      "title": "CostProfiles",
+      "type": "object"
+    },
+    "ModelBenchmarks": {
+      "additionalProperties": false,
+      "description": "Merged benchmark metrics keyed by primary dimension plus full provenance.",
+      "properties": {
+        "details": {
+          "description": "Detailed attributed benchmark records.",
+          "items": {
+            "$ref": "#/$defs/BenchmarkScore"
+          },
+          "title": "Details",
+          "type": "array"
+        },
+        "primary": {
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Primary sortable benchmark scores keyed by normalized dimension slug.",
+          "title": "Primary",
+          "type": "object"
+        }
+      },
+      "title": "ModelBenchmarks",
+      "type": "object"
+    },
+    "ModelCapabilities": {
+      "additionalProperties": false,
+      "description": "Model context window, modalities, and feature capabilities.",
+      "properties": {
+        "context_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum total context length in tokens.",
+          "title": "Context Length"
+        },
+        "input_modalities": {
+          "description": "Supported input modalities.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Input Modalities",
+          "type": "array"
+        },
+        "max_completion_tokens": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Maximum output completion tokens.",
+          "title": "Max Completion Tokens"
+        },
+        "modality": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "OpenRouter modality descriptor (e.g. text->text, text+image->text).",
+          "title": "Modality"
+        },
+        "output_modalities": {
+          "description": "Supported output modalities.",
+          "items": {
+            "type": "string"
+          },
+          "title": "Output Modalities",
+          "type": "array"
+        },
+        "supported_parameters": {
+          "description": "Supported API parameters (e.g. tools, reasoning, response_format).",
+          "items": {
+            "type": "string"
+          },
+          "title": "Supported Parameters",
+          "type": "array"
+        },
+        "supports_prompt_caching": {
+          "default": false,
+          "description": "True when discounted input_cache_read pricing or cache parameters exist.",
+          "title": "Supports Prompt Caching",
+          "type": "boolean"
+        },
+        "supports_reasoning": {
+          "default": false,
+          "description": "True when reasoning / thinking parameters or pricing are advertised.",
+          "title": "Supports Reasoning",
+          "type": "boolean"
+        },
+        "supports_vision": {
+          "default": false,
+          "description": "True when image or video input modality is supported.",
+          "title": "Supports Vision",
+          "type": "boolean"
+        }
+      },
+      "title": "ModelCapabilities",
+      "type": "object"
+    },
+    "ModelFlags": {
+      "additionalProperties": false,
+      "description": "Explicit hygiene and variant flags for every OpenRouter model.",
+      "properties": {
+        "is_batch": {
+          "default": false,
+          "description": "True for asynchronous batch-only variants.",
+          "title": "Is Batch",
+          "type": "boolean"
+        },
+        "is_deprecated": {
+          "default": false,
+          "description": "True when flagged deprecated or past expiration date.",
+          "title": "Is Deprecated",
+          "type": "boolean"
+        },
+        "is_free": {
+          "default": false,
+          "description": "True for :free variants or zero prompt+completion pricing.",
+          "title": "Is Free",
+          "type": "boolean"
+        },
+        "is_new_30d": {
+          "default": false,
+          "description": "True if OpenRouter created timestamp is within the last 30 days.",
+          "title": "Is New 30D",
+          "type": "boolean"
+        },
+        "is_new_7d": {
+          "default": false,
+          "description": "True if OpenRouter created timestamp is within the last 7 days.",
+          "title": "Is New 7D",
+          "type": "boolean"
+        },
+        "is_rolling_alias": {
+          "default": false,
+          "description": "True when the model identifier uses a rolling '~' alias prefix.",
+          "title": "Is Rolling Alias",
+          "type": "boolean"
+        },
+        "is_router": {
+          "default": false,
+          "description": "True for dynamic routers (e.g. openrouter/auto or -1 sentinel pricing).",
+          "title": "Is Router",
+          "type": "boolean"
+        },
+        "supports_chat_completions": {
+          "default": true,
+          "description": "True if the model supports /api/v1/chat/completions text chat.",
+          "title": "Supports Chat Completions",
+          "type": "boolean"
+        }
+      },
+      "title": "ModelFlags",
+      "type": "object"
+    },
+    "ModelTier": {
+      "description": "Dashboard visibility tier derived from watchlist.toml.",
+      "enum": [
+        "favorite",
+        "alternative",
+        "untracked"
+      ],
+      "title": "ModelTier",
+      "type": "string"
+    },
+    "NormalizedPricing": {
+      "additionalProperties": false,
+      "description": "Token prices normalized to USD per 1,000,000 tokens.",
+      "properties": {
+        "completion_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Output completion cost in USD per 1M tokens (None for dynamic routers).",
+          "title": "Completion Per 1M"
+        },
+        "input_cache_read_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Cached prompt read cost in USD per 1M tokens if supported.",
+          "title": "Input Cache Read Per 1M"
+        },
+        "input_cache_write_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Prompt cache write cost in USD per 1M tokens if applicable.",
+          "title": "Input Cache Write Per 1M"
+        },
+        "internal_reasoning_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Internal reasoning token cost in USD per 1M tokens if billed separately.",
+          "title": "Internal Reasoning Per 1M"
+        },
+        "prompt_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Uncached input cost in USD per 1M tokens (None for dynamic routers).",
+          "title": "Prompt Per 1M"
+        },
+        "request_usd": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fixed per-request fee in USD when non-zero.",
+          "title": "Request Usd"
+        },
+        "sentinel": {
+          "$ref": "#/$defs/PricingSentinel",
+          "default": "none",
+          "description": "Detected pricing sentinel status."
+        }
+      },
+      "title": "NormalizedPricing",
+      "type": "object"
+    },
+    "PrecisionTier": {
+      "description": "Weight quantization precision classification.",
+      "enum": [
+        "high",
+        "intermediate",
+        "low",
+        "unknown"
+      ],
+      "title": "PrecisionTier",
+      "type": "string"
+    },
+    "PriceDeltaSummary": {
+      "additionalProperties": false,
+      "description": "Recent historical price movement for a tracked canonical_slug.",
+      "properties": {
+        "last_change_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Percentage delta of the most recent recorded price change.",
+          "title": "Last Change Pct"
+        },
+        "last_price_change_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Date of the most recent recorded price change.",
+          "title": "Last Price Change Date"
+        },
+        "previous_blended_75_25_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Prior recorded balanced_75_25 rate before the most recent price change.",
+          "title": "Previous Blended 75 25 Per 1M"
+        },
+        "price_change_30d_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Percentage change in balanced_75_25 price vs. 30 days ago.",
+          "title": "Price Change 30D Pct"
+        },
+        "price_change_7d_pct": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Percentage change in balanced_75_25 price vs. 7 days ago.",
+          "title": "Price Change 7D Pct"
+        }
+      },
+      "title": "PriceDeltaSummary",
+      "type": "object"
+    },
+    "PricingSentinel": {
+      "description": "Sentinel classification detected on raw OpenRouter pricing.",
+      "enum": [
+        "none",
+        "dynamic_router",
+        "free",
+        "missing"
+      ],
+      "title": "PricingSentinel",
+      "type": "string"
+    },
+    "ProviderEndpointDetail": {
+      "additionalProperties": false,
+      "description": "Per-provider routing, quantization, pricing, and ZDR metadata.",
+      "properties": {
+        "blended_75_25_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Blended 75 25 Per 1M"
+        },
+        "completion_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completion Per 1M"
+        },
+        "context_length": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Context Length"
+        },
+        "is_available": {
+          "default": true,
+          "title": "Is Available",
+          "type": "boolean"
+        },
+        "is_first_party": {
+          "default": false,
+          "title": "Is First Party",
+          "type": "boolean"
+        },
+        "is_zdr": {
+          "default": false,
+          "title": "Is Zdr",
+          "type": "boolean"
+        },
+        "precision_tier": {
+          "$ref": "#/$defs/PrecisionTier",
+          "default": "unknown"
+        },
+        "prompt_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Per 1M"
+        },
+        "provider_name": {
+          "title": "Provider Name",
+          "type": "string"
+        },
+        "quantization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quantization"
+        },
+        "uptime_last_30m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uptime Last 30M"
+        }
+      },
+      "required": [
+        "provider_name"
+      ],
+      "title": "ProviderEndpointDetail",
+      "type": "object"
+    },
+    "ProviderSummary": {
+      "additionalProperties": false,
+      "description": "Aggregated provider availability, quantization risk, and ZDR support.",
+      "properties": {
+        "available_quantizations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Available Quantizations",
+          "type": "array"
+        },
+        "cheapest_blended_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheapest Blended Per 1M"
+        },
+        "cheapest_high_precision_blended_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheapest High Precision Blended Per 1M"
+        },
+        "cheapest_high_precision_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheapest High Precision Provider"
+        },
+        "cheapest_high_precision_quantization": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheapest High Precision Quantization"
+        },
+        "cheapest_low_precision_blended_per_1m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheapest Low Precision Blended Per 1M"
+        },
+        "cheapest_provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cheapest Provider"
+        },
+        "endpoints": {
+          "items": {
+            "$ref": "#/$defs/ProviderEndpointDetail"
+          },
+          "title": "Endpoints",
+          "type": "array"
+        },
+        "has_zdr": {
+          "default": false,
+          "description": "True if at least one Zero Data Retention endpoint serves this model.",
+          "title": "Has Zdr",
+          "type": "boolean"
+        },
+        "provider_count": {
+          "default": 0,
+          "title": "Provider Count",
+          "type": "integer"
+        },
+        "quantization_risk": {
+          "default": false,
+          "description": "True if a cheaper int4/fp4 endpoint exists alongside higher-precision ones.",
+          "title": "Quantization Risk",
+          "type": "boolean"
+        },
+        "zdr_providers": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Zdr Providers",
+          "type": "array"
+        }
+      },
+      "title": "ProviderSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Root schema for dist/data/catalog.json.",
+  "properties": {
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "models": {
+      "items": {
+        "$ref": "#/$defs/CatalogModel"
+      },
+      "title": "Models",
+      "type": "array"
+    },
+    "reference_date": {
+      "format": "date",
+      "title": "Reference Date",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "summary": {
+      "$ref": "#/$defs/CatalogSummary"
+    }
+  },
+  "required": [
+    "generated_at",
+    "reference_date",
+    "summary",
+    "models"
+  ],
+  "title": "CatalogDocument",
+  "type": "object"
+}

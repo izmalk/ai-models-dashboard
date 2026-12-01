@@ -1,0 +1,189 @@
+{
+  "data": [
+    {
+      "id": "anthropic/claude-sonnet-4",
+      "canonical_slug": "anthropic/claude-sonnet-4-20250514",
+      "name": "Anthropic: Claude Sonnet 4",
+      "created": 1764288000,
+      "context_length": 200000,
+      "top_provider": {
+        "context_length": 200000,
+        "max_completion_tokens": 64000,
+        "is_moderated": true
+      },
+      "architecture": {
+        "modality": "text+image->text",
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"]
+      },
+      "supported_parameters": ["temperature", "tools", "reasoning", "cache_control"],
+      "pricing": {
+        "prompt": "0.000003",
+        "completion": "0.000015",
+        "input_cache_read": "0.0000003",
+        "input_cache_write": "0.00000375",
+        "request": "0"
+      },
+      "benchmarks": {
+        "gpqa": { "score": 0.724 }
+      }
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "canonical_slug": "openai/gpt-4.1-2025-04-14",
+      "name": "OpenAI: GPT-4.1",
+      "created": 1744588800,
+      "context_length": 1047576,
+      "top_provider": {
+        "context_length": 1047576,
+        "max_completion_tokens": 32768
+      },
+      "architecture": {
+        "modality": "text+image->text",
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"]
+      },
+      "supported_parameters": ["temperature", "tools"],
+      "pricing": {
+        "prompt": "0.000002",
+        "completion": "0.000008",
+        "input_cache_read": "0.0000005",
+        "request": "0"
+      },
+      "benchmarks": {
+        "gpqa": { "score": 0.663 }
+      }
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "canonical_slug": "deepseek/deepseek-r1-0528",
+      "name": "DeepSeek: R1",
+      "created": 1748390400,
+      "context_length": 163840,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": ["text"],
+        "output_modalities": ["text"]
+      },
+      "supported_parameters": ["temperature", "reasoning"],
+      "pricing": {
+        "prompt": "0.0000005",
+        "completion": "0.00000218",
+        "internal_reasoning": "0"
+      }
+    },
+    {
+      "id": "deepseek/deepseek-r1:free",
+      "canonical_slug": "deepseek/deepseek-r1-0528",
+      "name": "DeepSeek: R1 (free)",
+      "created": 1748390400,
+      "context_length": 163840,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": ["text"],
+        "output_modalities": ["text"]
+      },
+      "pricing": {
+        "prompt": "0",
+        "completion": "0"
+      }
+    },
+    {
+      "id": "meta-llama/llama-3.3-70b-instruct",
+      "canonical_slug": "meta-llama/llama-3.3-70b-instruct",
+      "name": "Meta: Llama 3.3 70B Instruct",
+      "created": 1733443200,
+      "context_length": 131072,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": ["text"],
+        "output_modalities": ["text"]
+      },
+      "pricing": {
+        "prompt": "0.00000012",
+        "completion": "0.0000003"
+      }
+    },
+    {
+      "id": "openrouter/auto",
+      "canonical_slug": "openrouter/auto",
+      "name": "Auto Router",
+      "created": 1700000000,
+      "context_length": 200000,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": ["text"],
+        "output_modalities": ["text"]
+      },
+      "pricing": {
+        "prompt": "-1",
+        "completion": "-1"
+      }
+    },
+    {
+      "id": "~openai/gpt-4o",
+      "canonical_slug": "openai/gpt-4o-2024-11-20",
+      "name": "OpenAI: GPT-4o (rolling)",
+      "created": 1732060800,
+      "context_length": 128000,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": ["text"],
+        "output_modalities": ["text"]
+      },
+      "pricing": {
+        "prompt": "0.0000025",
+        "completion": "0.00001"
+      }
+    },
+    {
+      "id": "anthropic/claude-3.7-sonnet:batch",
+      "canonical_slug": "anthropic/claude-3.7-sonnet-20250219",
+      "name": "Anthropic: Claude 3.7 Sonnet (Batch)",
+      "created": 1740000000,
+      "context_length": 200000,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": ["text"],
+        "output_modalities": ["text"]
+      },
+      "pricing": {
+        "prompt": "0.0000015",
+        "completion": "0.0000075"
+      }
+    },
+    {
+      "id": "openai/gpt-4-0314",
+      "canonical_slug": "openai/gpt-4-0314",
+      "name": "OpenAI: GPT-4 0314",
+      "created": 1678752000,
+      "expiration_date": "2025-06-01",
+      "context_length": 8192,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": ["text"],
+        "output_modalities": ["text"]
+      },
+      "pricing": {
+        "prompt": "0.00003",
+        "completion": "0.00006"
+      }
+    },
+    {
+      "id": "openai/text-embedding-3-large",
+      "canonical_slug": "openai/text-embedding-3-large",
+      "name": "OpenAI: Text Embedding 3 Large",
+      "created": 1706140800,
+      "context_length": 8191,
+      "architecture": {
+        "modality": "text->embeddings",
+        "input_modalities": ["text"],
+        "output_modalities": ["embeddings"]
+      },
+      "pricing": {
+        "prompt": "0.00000013",
+        "completion": "0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "as_of": "2026-11-29T00:00:00Z",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)"
+  },
+  "data": [
+    {
+      "model_id": "anthropic/claude-sonnet-4",
+      "source": "artificial-analysis",
+      "scores": {
+        "Intelligence Index": 91.2,
+        "Engineering Index": 89.5,
+        "Deprecated Legacy Index": null
+      }
+    },
+    {
+      "model_id": "anthropic/claude-sonnet-4",
+      "source": "design-arena",
+      "benchmark": "arena_elo",
+      "elo": 1365
+    },
+    {
+      "canonical_slug": "openai/gpt-4.1-2025-04-14",
+      "source": "artificial-analysis",
+      "scores": {
+        "intelligence_index": 88.4,
+        "engineering_index": 86.0
+      }
+    },
+    {
+      "model_id": "deepseek/deepseek-r1",
+      "source": "artificial-analysis",
+      "scores": {
+        "intelligence_index": 89.0,
+        "gpqa_diamond": 0.715
+      }
+    }
+  ]
+}

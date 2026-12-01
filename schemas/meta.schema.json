@@ -1,0 +1,216 @@
+{
+  "$defs": {
+    "MetaCounts": {
+      "additionalProperties": false,
+      "description": "Pipeline execution counters recorded in meta.json.",
+      "properties": {
+        "alternatives_count": {
+          "title": "Alternatives Count",
+          "type": "integer"
+        },
+        "benchmark_records_merged": {
+          "title": "Benchmark Records Merged",
+          "type": "integer"
+        },
+        "endpoints_queried": {
+          "title": "Endpoints Queried",
+          "type": "integer"
+        },
+        "endpoints_succeeded": {
+          "title": "Endpoints Succeeded",
+          "type": "integer"
+        },
+        "exported_models": {
+          "title": "Exported Models",
+          "type": "integer"
+        },
+        "favorites_count": {
+          "title": "Favorites Count",
+          "type": "integer"
+        },
+        "paid_chat_models": {
+          "title": "Paid Chat Models",
+          "type": "integer"
+        },
+        "price_change_events": {
+          "title": "Price Change Events",
+          "type": "integer"
+        },
+        "tracked_history_models": {
+          "title": "Tracked History Models",
+          "type": "integer"
+        },
+        "upstream_models_seen": {
+          "title": "Upstream Models Seen",
+          "type": "integer"
+        },
+        "zdr_models_count": {
+          "title": "Zdr Models Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "upstream_models_seen",
+        "exported_models",
+        "favorites_count",
+        "alternatives_count",
+        "paid_chat_models",
+        "endpoints_queried",
+        "endpoints_succeeded",
+        "zdr_models_count",
+        "benchmark_records_merged",
+        "tracked_history_models",
+        "price_change_events"
+      ],
+      "title": "MetaCounts",
+      "type": "object"
+    },
+    "PipelineWarning": {
+      "additionalProperties": false,
+      "description": "Structured diagnostic emitted during pipeline execution.",
+      "properties": {
+        "code": {
+          "title": "Code",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/WarningSeverity",
+          "default": "warning"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "source",
+        "message"
+      ],
+      "title": "PipelineWarning",
+      "type": "object"
+    },
+    "SourceStatus": {
+      "additionalProperties": false,
+      "description": "Health and attribution summary for an upstream data or benchmark source.",
+      "properties": {
+        "as_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "As Of"
+        },
+        "attribution": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribution"
+        },
+        "display_name": {
+          "title": "Display Name",
+          "type": "string"
+        },
+        "record_count": {
+          "default": 0,
+          "title": "Record Count",
+          "type": "integer"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "skipped",
+            "degraded",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "display_name",
+        "status"
+      ],
+      "title": "SourceStatus",
+      "type": "object"
+    },
+    "WarningSeverity": {
+      "description": "Severity level for pipeline build warnings.",
+      "enum": [
+        "info",
+        "warning",
+        "error"
+      ],
+      "title": "WarningSeverity",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Root schema for dist/data/meta.json.",
+  "properties": {
+    "build_duration_ms": {
+      "title": "Build Duration Ms",
+      "type": "integer"
+    },
+    "counts": {
+      "$ref": "#/$defs/MetaCounts"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "reference_date": {
+      "format": "date",
+      "title": "Reference Date",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/SourceStatus"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "$ref": "#/$defs/PipelineWarning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_at",
+    "reference_date",
+    "build_duration_ms",
+    "counts"
+  ],
+  "title": "MetaDocument",
+  "type": "object"
+}

@@ -1,0 +1,18 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Build & local state outputs
+dist/
+.state/
+.history/
+
+# OS / Editor
+.DS_Store
+.env
