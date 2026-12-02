@@ -30,8 +30,8 @@ class MockLiveBenchCsvSource:
     display_name = "LiveBench Open CSV"
 
     async def fetch(self, resolver: SlugResolver) -> BenchmarkFetchResult:
-        slug = resolver.resolve("anthropic/claude-sonnet-4")
-        assert slug == "anthropic/claude-sonnet-4-20250514"
+        slug = resolver.resolve("anthropic/claude-sonnet-5.5")
+        assert slug == "anthropic/claude-sonnet-5-5-20261015"
         return BenchmarkFetchResult(
             source_id=self.source_id,
             display_name=self.display_name,
@@ -41,7 +41,7 @@ class MockLiveBenchCsvSource:
                     canonical_slug=slug,
                     dimension="livebench",
                     metric_name="global_average",
-                    score=79.4,
+                    score=84.6,
                     source=self.source_id,
                     is_primary=True,
                 )
@@ -65,26 +65,28 @@ def test_client_retries_on_transient_503_and_fetches_endpoints(
             endpoint_concurrency=8,
         )
         with respx.mock(base_url="https://openrouter.ai/api/v1") as router:
-            # First request returns 503, second succeeds
-            router.get("/models/anthropic/claude-sonnet-4-20250514/endpoints").mock(
+            router.get("/models/anthropic/claude-sonnet-5-5-20261015/endpoints").mock(
                 side_effect=[
                     httpx.Response(503),
-                    httpx.Response(200, json=endpoints_fixture["anthropic/claude-sonnet-4-20250514"]),
+                    httpx.Response(
+                        200,
+                        json=endpoints_fixture["anthropic/claude-sonnet-5-5-20261015"],
+                    ),
                 ]
             )
             async with OpenRouterClient(config) as client:
                 batch = await client.fetch_model_endpoints_batch(
                     [
                         EndpointTarget(
-                            canonical_slug="anthropic/claude-sonnet-4-20250514",
+                            canonical_slug="anthropic/claude-sonnet-5-5-20261015",
                             author="anthropic",
-                            slug="claude-sonnet-4-20250514",
+                            slug="claude-sonnet-5-5-20261015",
                         )
                     ]
                 )
                 assert batch.queried_count == 1
                 assert batch.succeeded_count == 1
-                assert len(batch.endpoints_by_canonical["anthropic/claude-sonnet-4-20250514"]) == 2
+                assert len(batch.endpoints_by_canonical["anthropic/claude-sonnet-5-5-20261015"]) == 2
 
     asyncio.run(_run())
 
@@ -96,8 +98,8 @@ def test_unified_benchmarks_graceful_skip_without_api_key(
         config = AtlasConfig(openrouter_api_key=None)
         resolver = SlugResolver()
         resolver.register(
-            canonical_slug="anthropic/claude-sonnet-4-20250514",
-            model_id="anthropic/claude-sonnet-4",
+            canonical_slug="anthropic/claude-sonnet-5-5-20261015",
+            model_id="anthropic/claude-sonnet-5.5",
         )
         async with OpenRouterClient(config) as client:
             inline_res = await OpenRouterInlineBenchmarkSource(raw_models_fixture).fetch(resolver)
@@ -109,10 +111,9 @@ def test_unified_benchmarks_graceful_skip_without_api_key(
 
         merged, _, warnings, _ = merge_benchmark_results([inline_res, unified_res, custom_res])
         assert any(w.code == "MISSING_OPENROUTER_API_KEY" for w in warnings)
-        # Inline GPQA 0.724 scaled to 72.4, plus external LiveBench 79.4
-        sonnet_bench = merged["anthropic/claude-sonnet-4-20250514"]
+        sonnet_bench = merged["anthropic/claude-sonnet-5-5-20261015"]
         assert sonnet_bench.primary["gpqa"] == 72.4
-        assert sonnet_bench.primary["livebench"] == 79.4
+        assert sonnet_bench.primary["livebench"] == 84.6
 
     asyncio.run(_run())
 

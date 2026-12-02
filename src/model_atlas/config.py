@@ -94,13 +94,20 @@ class WatchlistConfig(BaseModel):
         """Assign a model to FAVORITE, ALTERNATIVE, or UNTRACKED."""
         candidates = (canonical_slug.lower(), model_id.lower())
 
-        # 1. Explicit favorites always take priority, unless matching a noisy variant
-        # when the pattern itself didn't ask for that variant suffix.
+        # 1. Explicit favorites take priority. Exact slugs are honored unconditionally;
+        # wildcard matches still filter out deprecated/free/batch/router/noisy variants.
+        if _matches_exact(candidates, self.favorites.models):
+            return ModelTier.FAVORITE
         if _matches_any(candidates, self.favorites.models, model_id=model_id.lower()):
-            if self.alternatives.exclude_deprecated and flags.is_deprecated:
-                # Still allow if exact non-wildcard match was specified.
-                if not _matches_exact(candidates, self.favorites.models):
-                    return ModelTier.UNTRACKED
+            if (
+                (self.alternatives.exclude_deprecated and flags.is_deprecated)
+                or flags.is_free
+                or flags.is_router
+                or flags.is_batch
+                or flags.is_rolling_alias
+                or _matches_raw(candidates, self.alternatives.exclude_patterns)
+            ):
+                return ModelTier.UNTRACKED
             return ModelTier.FAVORITE
 
         # 2. Global exclusions for alternatives (both explicit wildcards and auto-discovery),

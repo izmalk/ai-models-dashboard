@@ -1,20 +1,20 @@
 {
   "data": [
     {
-      "name": "Anthropic | anthropic/claude-sonnet-4",
-      "model_id": "anthropic/claude-sonnet-4",
+      "name": "Anthropic | anthropic/claude-sonnet-5.5",
+      "model_id": "anthropic/claude-sonnet-5.5",
       "provider_name": "Anthropic",
       "safety_retention": false
     },
     {
-      "name": "Azure | openai/gpt-4.1",
-      "model_id": "openai/gpt-4.1",
+      "name": "Azure | openai/gpt-6.2-astra",
+      "model_id": "openai/gpt-6.2-astra",
       "provider_name": "Azure",
       "safety_retention": false
     },
     {
-      "name": "NonStrict | deepseek/deepseek-r1",
-      "model_id": "deepseek/deepseek-r1",
+      "name": "NonStrict | deepseek/deepseek-v4-pro",
+      "model_id": "deepseek/deepseek-v4-pro",
       "provider_name": "SomeHost",
       "safety_retention": true
     }

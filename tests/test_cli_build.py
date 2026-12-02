@@ -1,4 +1,4 @@
-"""End-to-end CLI build tests, sanity check guardrails, and JSON Schema drift checks."""
+"""End-to-end CLI build tests, asset staging, sanity check guardrails, and JSON Schema drift checks."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import httpx
 import pytest
 import respx
 
-from model_atlas.cli import main
+from model_atlas.cli import main, stage_frontend_assets
 from model_atlas.schemas import CatalogDocument, HistoryDocument, MetaDocument
 
 REPO_ROOT = Path(__file__).parent.parent
@@ -43,8 +43,14 @@ def test_cli_build_end_to_end_and_state_persistence(
     benchmarks_fixture: dict[str, Any],
 ) -> None:
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-test")
-    out_dir = tmp_path / "dist" / "data"
+    dist_dir = tmp_path / "dist"
+    out_dir = dist_dir / "data"
     state_dir = tmp_path / "state"
+
+    stage_frontend_assets(REPO_ROOT / "frontend", dist_dir)
+    assert (dist_dir / "index.html").is_file()
+    assert (dist_dir / "app.js").is_file()
+    assert (dist_dir / ".nojekyll").is_file()
 
     with respx.mock(base_url="https://openrouter.ai/api/v1") as router:
         _register_openrouter_mocks(
@@ -64,9 +70,9 @@ def test_cli_build_end_to_end_and_state_persistence(
                 "--out-dir",
                 str(out_dir),
                 "--min-paid-models",
-                "4",
+                "5",
                 "--reference-date",
-                "2026-11-30",
+                "2026-12-01",
             ]
         )
 
@@ -75,13 +81,13 @@ def test_cli_build_end_to_end_and_state_persistence(
     history = HistoryDocument.model_validate_json((out_dir / "history.json").read_text())
     meta = MetaDocument.model_validate_json((out_dir / "meta.json").read_text())
 
-    assert catalog.summary.favorites_count == 3
+    assert catalog.summary.favorites_count == 4
     assert catalog.summary.alternatives_count == 1
-    assert catalog.summary.paid_chat_models == 4
+    assert catalog.summary.paid_chat_models == 5
     assert catalog.summary.zdr_models_count == 2
     assert catalog.summary.quantization_risk_count == 1
     assert (state_dir / "history.json").is_file()
-    assert len(history.series) == 4
+    assert len(history.series) == 5
     assert meta.warnings == []
 
 
@@ -104,7 +110,7 @@ def test_cli_fails_nonzero_when_paid_models_below_sanity_threshold(
             endpoints_map=endpoints_fixture,
             benchmarks_payload=benchmarks_fixture,
         )
-        # Default --min-paid-models is 20, while fixture only has 4 paid chat models -> must fail!
+        # Default --min-paid-models is 20, while fixture only has 5 paid chat models -> must fail!
         rc = main(
             [
                 "build",
@@ -113,7 +119,7 @@ def test_cli_fails_nonzero_when_paid_models_below_sanity_threshold(
                 "--out-dir",
                 str(out_dir),
                 "--reference-date",
-                "2026-11-30",
+                "2026-12-01",
             ]
         )
 

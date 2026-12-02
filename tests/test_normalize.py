@@ -9,7 +9,7 @@ from model_atlas.config import WatchlistConfig
 from model_atlas.pipeline.normalize import normalize_catalog, normalize_pricing
 from model_atlas.schemas import ModelTier, PricingSentinel
 
-REF_DATE = date(2026, 11, 30)
+REF_DATE = date(2026, 12, 1)
 
 
 def test_sentinel_dynamic_router_pricing() -> None:
@@ -21,7 +21,10 @@ def test_sentinel_dynamic_router_pricing() -> None:
 
 
 def test_sentinel_zero_free_pricing() -> None:
-    pricing = normalize_pricing({"prompt": "0", "completion": "0"}, model_id="deepseek/deepseek-r1:free")
+    pricing = normalize_pricing(
+        {"prompt": "0", "completion": "0"},
+        model_id="deepseek/deepseek-v4-pro:free",
+    )
     assert pricing.sentinel == PricingSentinel.FREE
     assert pricing.prompt_per_1m == 0.0
     assert pricing.completion_per_1m == 0.0
@@ -36,7 +39,7 @@ def test_standard_per_million_normalization() -> None:
             "input_cache_write": "0.00000375",
             "request": "0",
         },
-        model_id="anthropic/claude-sonnet-4",
+        model_id="anthropic/claude-sonnet-5.5",
     )
     assert pricing.sentinel == PricingSentinel.NONE
     assert pricing.prompt_per_1m == 3.0
@@ -64,24 +67,24 @@ def test_variant_flags_and_watchlist_tiers(
     assert router.flags.is_free is False
     assert router.tier == ModelTier.UNTRACKED
 
-    # Free variant (:free) sharing canonical_slug with paid R1 must NOT slip into Favorites
-    free_r1 = by_id["deepseek/deepseek-r1:free"]
-    assert free_r1.flags.is_free is True
-    assert free_r1.canonical_slug == "deepseek/deepseek-r1-0528"
-    assert free_r1.tier == ModelTier.UNTRACKED
+    # Free variant (:free) sharing canonical_slug with paid DeepSeek V4 Pro must NOT slip into Favorites
+    free_v4 = by_id["deepseek/deepseek-v4-pro:free"]
+    assert free_v4.flags.is_free is True
+    assert free_v4.canonical_slug == "deepseek/deepseek-v4-pro-0813"
+    assert free_v4.tier == ModelTier.UNTRACKED
 
-    # Paid R1 IS in Favorites
-    paid_r1 = by_id["deepseek/deepseek-r1"]
-    assert paid_r1.flags.is_free is False
-    assert paid_r1.tier == ModelTier.FAVORITE
+    # Paid DeepSeek V4 Pro IS in Favorites via `deepseek/deepseek-v4-pro*`
+    paid_v4 = by_id["deepseek/deepseek-v4-pro"]
+    assert paid_v4.flags.is_free is False
+    assert paid_v4.tier == ModelTier.FAVORITE
 
     # Rolling alias (~ prefix)
-    rolling = by_id["~openai/gpt-4o"]
+    rolling = by_id["~openai/gpt-6.2-astra"]
     assert rolling.flags.is_rolling_alias is True
     assert rolling.tier == ModelTier.UNTRACKED
 
-    # Batch variant (:batch)
-    batch_variant = by_id["anthropic/claude-3.7-sonnet:batch"]
+    # Batch variant (-batch suffix matching wildcard `deepseek/deepseek-v4.1-flash*` must stay UNTRACKED)
+    batch_variant = by_id["deepseek/deepseek-v4.1-flash-1017-batch"]
     assert batch_variant.flags.is_batch is True
     assert batch_variant.tier == ModelTier.UNTRACKED
 
@@ -95,26 +98,18 @@ def test_variant_flags_and_watchlist_tiers(
     assert embed.flags.supports_chat_completions is False
     assert embed.tier == ModelTier.UNTRACKED
 
-    # Recency from OpenRouter `created` timestamp (1764288000 == 2025-11-28 vs 2026-11-30; let's verify fresh model)
-    fresh_raw = [
-        {
-            "id": "anthropic/claude-sonnet-4.6",
-            "canonical_slug": "anthropic/claude-sonnet-4.6-20261127",
-            "name": "Claude Sonnet 4.6",
-            "created": int(date(2026, 11, 27).strftime("%s")) if hasattr(date(2026, 11, 27), "strftime") else 1795737600,
-            "pricing": {"prompt": "0.000003", "completion": "0.000015"},
-            "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
-        }
-    ]
-    fresh_batch = normalize_catalog(fresh_raw, watchlist=repo_watchlist, reference_date=REF_DATE)
-    assert fresh_batch.exported_models[0].flags.is_new_7d is True
-    assert fresh_batch.exported_models[0].flags.is_new_30d is True
+    # Newly released GLM 5.3 (1795910400 == 2026-11-29 vs 2026-12-01)
+    glm = by_id["z-ai/glm-5.3"]
+    assert glm.tier == ModelTier.FAVORITE
+    assert glm.flags.is_new_7d is True
+    assert glm.flags.is_new_30d is True
 
-    # Endpoint targets only include tracked paid chat models (4 in fixture)
+    # Endpoint targets only include tracked paid chat models (5 in fixture)
     target_slugs = {t.canonical_slug for t in batch.endpoint_targets}
     assert target_slugs == {
-        "anthropic/claude-sonnet-4-20250514",
-        "openai/gpt-4.1-2025-04-14",
-        "deepseek/deepseek-r1-0528",
+        "anthropic/claude-sonnet-5-5-20261015",
+        "openai/gpt-6.2-astra-2026-09-10",
+        "deepseek/deepseek-v4-pro-0813",
+        "z-ai/glm-5.3",
         "meta-llama/llama-3.3-70b-instruct",
     }

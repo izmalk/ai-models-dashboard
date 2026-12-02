@@ -1,13 +1,13 @@
 {
   "data": [
     {
-      "id": "anthropic/claude-sonnet-4",
-      "canonical_slug": "anthropic/claude-sonnet-4-20250514",
-      "name": "Anthropic: Claude Sonnet 4",
-      "created": 1764288000,
-      "context_length": 200000,
+      "id": "anthropic/claude-sonnet-5.5",
+      "canonical_slug": "anthropic/claude-sonnet-5-5-20261015",
+      "name": "Anthropic: Claude Sonnet 5.5",
+      "created": 1792022400,
+      "context_length": 1000000,
       "top_provider": {
-        "context_length": 200000,
+        "context_length": 1000000,
         "max_completion_tokens": 64000,
         "is_moderated": true
       },
@@ -29,21 +29,21 @@
       }
     },
     {
-      "id": "openai/gpt-4.1",
-      "canonical_slug": "openai/gpt-4.1-2025-04-14",
-      "name": "OpenAI: GPT-4.1",
-      "created": 1744588800,
+      "id": "openai/gpt-6.2-astra",
+      "canonical_slug": "openai/gpt-6.2-astra-2026-09-10",
+      "name": "OpenAI: GPT-6.2 Astra",
+      "created": 1789000000,
       "context_length": 1047576,
       "top_provider": {
         "context_length": 1047576,
-        "max_completion_tokens": 32768
+        "max_completion_tokens": 65536
       },
       "architecture": {
         "modality": "text+image->text",
         "input_modalities": ["text", "image"],
         "output_modalities": ["text"]
       },
-      "supported_parameters": ["temperature", "tools"],
+      "supported_parameters": ["temperature", "tools", "reasoning"],
       "pricing": {
         "prompt": "0.000002",
         "completion": "0.000008",
@@ -51,15 +51,15 @@
         "request": "0"
       },
       "benchmarks": {
-        "gpqa": { "score": 0.663 }
+        "gpqa": { "score": 0.785 }
       }
     },
     {
-      "id": "deepseek/deepseek-r1",
-      "canonical_slug": "deepseek/deepseek-r1-0528",
-      "name": "DeepSeek: R1",
-      "created": 1748390400,
-      "context_length": 163840,
+      "id": "deepseek/deepseek-v4-pro",
+      "canonical_slug": "deepseek/deepseek-v4-pro-0813",
+      "name": "DeepSeek: V4 Pro",
+      "created": 1786580000,
+      "context_length": 256000,
       "architecture": {
         "modality": "text->text",
         "input_modalities": ["text"],
@@ -73,11 +73,11 @@
       }
     },
     {
-      "id": "deepseek/deepseek-r1:free",
-      "canonical_slug": "deepseek/deepseek-r1-0528",
-      "name": "DeepSeek: R1 (free)",
-      "created": 1748390400,
-      "context_length": 163840,
+      "id": "deepseek/deepseek-v4-pro:free",
+      "canonical_slug": "deepseek/deepseek-v4-pro-0813",
+      "name": "DeepSeek: V4 Pro (free)",
+      "created": 1786580000,
+      "context_length": 256000,
       "architecture": {
         "modality": "text->text",
         "input_modalities": ["text"],
@@ -86,6 +86,23 @@
       "pricing": {
         "prompt": "0",
         "completion": "0"
+      }
+    },
+    {
+      "id": "z-ai/glm-5.3",
+      "canonical_slug": "z-ai/glm-5.3",
+      "name": "Z.ai: GLM 5.3",
+      "created": 1795910400,
+      "context_length": 1000000,
+      "architecture": {
+        "modality": "text->text",
+        "input_modalities": ["text"],
+        "output_modalities": ["text"]
+      },
+      "supported_parameters": ["temperature", "tools", "reasoning"],
+      "pricing": {
+        "prompt": "0.0000006",
+        "completion": "0.0000022"
       }
     },
     {
@@ -121,35 +138,35 @@
       }
     },
     {
-      "id": "~openai/gpt-4o",
-      "canonical_slug": "openai/gpt-4o-2024-11-20",
-      "name": "OpenAI: GPT-4o (rolling)",
-      "created": 1732060800,
-      "context_length": 128000,
+      "id": "~openai/gpt-6.2-astra",
+      "canonical_slug": "openai/gpt-6.2-astra-2026-09-10",
+      "name": "OpenAI: GPT-6.2 Astra (rolling)",
+      "created": 1789000000,
+      "context_length": 1047576,
       "architecture": {
         "modality": "text->text",
         "input_modalities": ["text"],
         "output_modalities": ["text"]
       },
       "pricing": {
-        "prompt": "0.0000025",
-        "completion": "0.00001"
+        "prompt": "0.000002",
+        "completion": "0.000008"
       }
     },
     {
-      "id": "anthropic/claude-3.7-sonnet:batch",
-      "canonical_slug": "anthropic/claude-3.7-sonnet-20250219",
-      "name": "Anthropic: Claude 3.7 Sonnet (Batch)",
-      "created": 1740000000,
-      "context_length": 200000,
+      "id": "deepseek/deepseek-v4.1-flash-1017-batch",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-1017-batch",
+      "name": "DeepSeek: V4.1 Flash (Batch)",
+      "created": 1792195200,
+      "context_length": 256000,
       "architecture": {
         "modality": "text->text",
         "input_modalities": ["text"],
         "output_modalities": ["text"]
       },
       "pricing": {
-        "prompt": "0.0000015",
-        "completion": "0.0000075"
+        "prompt": "0.0000001",
+        "completion": "0.0000004"
       }
     },
     {

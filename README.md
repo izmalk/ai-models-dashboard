@@ -14,30 +14,26 @@ Zero-cost static LLM pricing, provider precision, price history, and benchmark d
 Requires **Python 3.12+** and **[`uv`](https://docs.astral.sh/uv/)**.
 
 ```bash
-# 1. Install dependencies
+# Set up dependencies, build static data + frontend into dist/, and serve at http://127.0.0.1:8000
+make run
+```
+
+Other [`Makefile`](./Makefile) targets (also reused in CI):
+
+```bash
+make run-fast    # Same as `make run`, skipping per-model /endpoints calls for fast UI iteration
+make test        # Run offline pytest + respx test suite
+make build       # Build dist/ (frontend + dist/data/{catalog,history,meta}.json) without serving
+make serve       # Serve an already-built dist/ directory (override port via PORT=8080)
+make schemas     # Export Pydantic JSON Schema files into schemas/
+make help        # List all Make targets
+```
+
+If `make` is not installed, you can run the exact same workflow directly via `uv`:
+
+```bash
 uv sync
-
-# 2. Run offline unit & mocked integration tests
-uv run pytest
-
-# 3. Build static data and serve the dashboard locally
-mkdir -p dist && cp -R frontend/. dist/
-uv run model-atlas build --watchlist watchlist.toml --state-dir .state --out-dir dist/data
-python3 -m http.server 8000 --directory dist
-```
-
-Then open `http://localhost:8000` in your browser.
-
-For a quick local smoke build that skips per-model `/endpoints` requests:
-
-```bash
-uv run model-atlas build --no-endpoints --out-dir dist/data
-```
-
-To regenerate the JSON Schema files in `schemas/` after editing `src/model_atlas/schemas.py`:
-
-```bash
-uv run model-atlas export-schemas --out-dir schemas
+uv run model-atlas run
 ```
 
 ---
@@ -46,10 +42,10 @@ uv run model-atlas export-schemas --out-dir schemas
 
 Edit [`watchlist.toml`](./watchlist.toml) to control which OpenRouter models appear in your dashboard:
 
-- **`[favorites]` (`models = [...]`)**: Your main shortlist shown by default in the **Favorites** tab. Supports exact IDs (`"openai/gpt-4.1"`) or case-insensitive wildcards (`"anthropic/claude-sonnet-4*"`).
+- **`[favorites]` (`models = [...]`)**: Your main shortlist shown by default in the **Favorites** tab (pre-configured with current frontier & efficient models across Anthropic Claude 5.5, DeepSeek V4 / V3.1, Google Gemini 4 Carbon, OpenAI GPT-6.2 Astra/Sol, and Z.ai GLM-5.3). Supports exact IDs (`"openai/gpt-6.2-astra"`) or case-insensitive wildcards (`"deepseek/deepseek-v4-pro*"`).
 - **`[alternatives]`**:
   - `include = [...]`: Explicit models on your curiosity/comparison longlist.
-  - `auto_include_authors = [...]`: Automatically tracks clean, paid, non-deprecated chat models from selected creators while filtering out noisy `:free`, `:extended`, `:nitro`, roleplay, and `~` rolling variants via `exclude_patterns`.
+  - `auto_include_authors = [...]`: Automatically tracks clean, paid, non-deprecated chat models from selected creators while filtering out noisy `:free`, `:extended`, `:nitro`, `:batch`, roleplay, and `~` rolling variants via `exclude_patterns`.
 - **In the browser:** Click `★` next to any row to pin/unpin models locally in `localStorage`. Click **Export watchlist.toml** in the top right to copy your updated `[favorites]` list back into git.
 
 ---
@@ -61,7 +57,7 @@ Three of the four OpenRouter endpoints (`/models`, `/endpoints/zdr`, and `/model
 OpenRouter's unified benchmark endpoint (`GET /api/v1/benchmarks`, aggregating Artificial Analysis, Design Arena, and OpenRouter evals under CC BY 4.0) accepts any free OpenRouter API key:
 
 1. Create a free account key at `https://openrouter.ai/settings/keys` (no paid credits required).
-2. **Local:** `export OPENROUTER_API_KEY="sk-or-v1-..."` before running `uv run model-atlas build`.
+2. **Local:** `export OPENROUTER_API_KEY="sk-or-v1-..."` before running `make run` (or `uv run model-atlas build`).
 3. **GitHub Actions:** In your repository, go to **Settings → Secrets and variables → Actions → New repository secret** and add `OPENROUTER_API_KEY`.
    - Also ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
 

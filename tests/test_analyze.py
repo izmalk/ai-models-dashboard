@@ -22,11 +22,8 @@ def test_cost_profiles_with_discounted_cache_read() -> None:
         input_cache_read_per_1m=0.3,
     )
     profiles = compute_cost_profiles(pricing)
-    # 0.75 * 3.0 + 0.25 * 15.0 = 2.25 + 3.75 = 6.0
     assert profiles.balanced_75_25 == pytest.approx(6.0)
-    # 0.50 * 3.0 + 0.50 * 15.0 = 9.0
     assert profiles.chat_50_50 == pytest.approx(9.0)
-    # 0.80 * 0.3 + 0.10 * 3.0 + 0.10 * 15.0 = 0.24 + 0.30 + 1.50 = 2.04
     assert profiles.agentic_cached == pytest.approx(2.04)
     assert profiles.agentic_used_cache_fallback is False
 
@@ -40,7 +37,6 @@ def test_cost_profiles_cache_fallback_when_absent() -> None:
     profiles = compute_cost_profiles(pricing)
     assert profiles.balanced_75_25 == pytest.approx(3.5)
     assert profiles.chat_50_50 == pytest.approx(5.0)
-    # 0.80 * 2.0 (fallback) + 0.10 * 2.0 + 0.10 * 8.0 = 1.6 + 0.2 + 0.8 = 2.6
     assert profiles.agentic_cached == pytest.approx(2.6)
     assert profiles.agentic_used_cache_fallback is True
 
@@ -57,8 +53,8 @@ def test_cost_profiles_none_for_dynamic_router() -> None:
 def test_quantization_risk_detected_when_fp4_is_cheaper(
     endpoints_fixture: dict[str, dict[str, Any]],
 ) -> None:
-    r1_eps = endpoints_fixture["deepseek/deepseek-r1-0528"]["data"]["endpoints"]
-    summary = analyze_providers(author="deepseek", raw_endpoints=r1_eps)
+    v4_eps = endpoints_fixture["deepseek/deepseek-v4-pro-0813"]["data"]["endpoints"]
+    summary = analyze_providers(author="deepseek", raw_endpoints=v4_eps)
 
     assert summary.provider_count == 2
     assert summary.quantization_risk is True
@@ -96,24 +92,24 @@ def test_first_party_unknown_quantization_treated_as_high_precision(
 ) -> None:
     resolver = SlugResolver()
     resolver.register(
-        canonical_slug="anthropic/claude-sonnet-4-20250514",
-        model_id="anthropic/claude-sonnet-4",
+        canonical_slug="anthropic/claude-sonnet-5-5-20261015",
+        model_id="anthropic/claude-sonnet-5.5",
     )
     resolver.register(
-        canonical_slug="deepseek/deepseek-r1-0528",
-        model_id="deepseek/deepseek-r1",
+        canonical_slug="deepseek/deepseek-v4-pro-0813",
+        model_id="deepseek/deepseek-v4-pro",
     )
 
     zdr_by_slug = build_zdr_index(zdr_fixture["data"], resolver)
-    assert zdr_by_slug["anthropic/claude-sonnet-4-20250514"] == {"Anthropic"}
-    # safety_retention=True entry for deepseek/deepseek-r1 must be excluded
-    assert "deepseek/deepseek-r1-0528" not in zdr_by_slug
+    assert zdr_by_slug["anthropic/claude-sonnet-5-5-20261015"] == {"Anthropic"}
+    # safety_retention=True entry for deepseek/deepseek-v4-pro must be excluded
+    assert "deepseek/deepseek-v4-pro-0813" not in zdr_by_slug
 
-    sonnet_eps = endpoints_fixture["anthropic/claude-sonnet-4-20250514"]["data"]["endpoints"]
+    sonnet_eps = endpoints_fixture["anthropic/claude-sonnet-5-5-20261015"]["data"]["endpoints"]
     summary = analyze_providers(
         author="anthropic",
         raw_endpoints=sonnet_eps,
-        zdr_providers=zdr_by_slug["anthropic/claude-sonnet-4-20250514"],
+        zdr_providers=zdr_by_slug["anthropic/claude-sonnet-5-5-20261015"],
     )
     assert summary.quantization_risk is False
     assert summary.has_zdr is True

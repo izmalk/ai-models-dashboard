@@ -1,7 +1,7 @@
 {
-  "anthropic/claude-sonnet-4-20250514": {
+  "anthropic/claude-sonnet-5-5-20261015": {
     "data": {
-      "id": "anthropic/claude-sonnet-4-20250514",
+      "id": "anthropic/claude-sonnet-5-5-20261015",
       "endpoints": [
         {
           "provider_name": "Anthropic",
@@ -9,7 +9,7 @@
           "quantization": "unknown",
           "status": 0,
           "uptime_last_30m": 99.9,
-          "context_length": 200000,
+          "context_length": 1000000,
           "pricing": { "prompt": "0.000003", "completion": "0.000015" }
         },
         {
@@ -18,15 +18,15 @@
           "quantization": "unknown",
           "status": 0,
           "uptime_last_30m": 99.7,
-          "context_length": 200000,
+          "context_length": 1000000,
           "pricing": { "prompt": "0.000003", "completion": "0.000015" }
         }
       ]
     }
   },
-  "openai/gpt-4.1-2025-04-14": {
+  "openai/gpt-6.2-astra-2026-09-10": {
     "data": {
-      "id": "openai/gpt-4.1-2025-04-14",
+      "id": "openai/gpt-6.2-astra-2026-09-10",
       "endpoints": [
         {
           "provider_name": "OpenAI",
@@ -49,9 +49,9 @@
       ]
     }
   },
-  "deepseek/deepseek-r1-0528": {
+  "deepseek/deepseek-v4-pro-0813": {
     "data": {
-      "id": "deepseek/deepseek-r1-0528",
+      "id": "deepseek/deepseek-v4-pro-0813",
       "endpoints": [
         {
           "provider_name": "Fireworks",
@@ -59,7 +59,7 @@
           "quantization": "fp8",
           "status": 0,
           "uptime_last_30m": 99.4,
-          "context_length": 163840,
+          "context_length": 256000,
           "pricing": { "prompt": "0.0000008", "completion": "0.0000024" }
         },
         {
@@ -68,8 +68,24 @@
           "quantization": "fp4",
           "status": 0,
           "uptime_last_30m": 96.2,
-          "context_length": 163840,
+          "context_length": 256000,
           "pricing": { "prompt": "0.0000005", "completion": "0.00000218" }
+        }
+      ]
+    }
+  },
+  "z-ai/glm-5.3": {
+    "data": {
+      "id": "z-ai/glm-5.3",
+      "endpoints": [
+        {
+          "provider_name": "Z.ai",
+          "tag": "z-ai",
+          "quantization": "bf16",
+          "status": 0,
+          "uptime_last_30m": 99.8,
+          "context_length": 1000000,
+          "pricing": { "prompt": "0.0000006", "completion": "0.0000022" }
         }
       ]
     }

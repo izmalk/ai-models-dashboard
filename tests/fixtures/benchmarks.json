@@ -5,34 +5,34 @@
   },
   "data": [
     {
-      "model_id": "anthropic/claude-sonnet-4",
+      "model_id": "anthropic/claude-sonnet-5.5",
       "source": "artificial-analysis",
       "scores": {
-        "Intelligence Index": 91.2,
-        "Engineering Index": 89.5,
+        "Intelligence Index": 94.2,
+        "Engineering Index": 92.8,
         "Deprecated Legacy Index": null
       }
     },
     {
-      "model_id": "anthropic/claude-sonnet-4",
+      "model_id": "anthropic/claude-sonnet-5.5",
       "source": "design-arena",
       "benchmark": "arena_elo",
-      "elo": 1365
+      "elo": 1412
     },
     {
-      "canonical_slug": "openai/gpt-4.1-2025-04-14",
+      "canonical_slug": "openai/gpt-6.2-astra-2026-09-10",
       "source": "artificial-analysis",
       "scores": {
-        "intelligence_index": 88.4,
-        "engineering_index": 86.0
+        "intelligence_index": 95.1,
+        "engineering_index": 93.4
       }
     },
     {
-      "model_id": "deepseek/deepseek-r1",
+      "model_id": "deepseek/deepseek-v4-pro",
       "source": "artificial-analysis",
       "scores": {
-        "intelligence_index": 89.0,
-        "gpqa_diamond": 0.715
+        "intelligence_index": 91.0,
+        "gpqa_diamond": 0.765
       }
     }
   ]

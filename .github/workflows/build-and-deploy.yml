@@ -39,7 +39,7 @@ jobs:
         run: uv sync --frozen
 
       - name: Run offline test suite
-        run: uv run pytest
+        run: make test
 
       - name: Checkout or initialize orphan data branch in .state
         env:
@@ -59,15 +59,7 @@ jobs:
       - name: Build static data and assemble dist/
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-        run: |
-          rm -rf dist
-          mkdir -p dist/data
-          cp -R frontend/. dist/
-          touch dist/.nojekyll
-          uv run model-atlas build \
-            --watchlist watchlist.toml \
-            --state-dir .state \
-            --out-dir dist/data
+        run: make build STATE_DIR=.state DIST_DIR=dist
 
       - name: Persist history.json to data branch if changed
         run: |
