@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_date": "2026-12-04",
+  "updated_date": "2026-12-05",
   "series": {
     "anthropic/claude-4.1-opus-20250805": {
       "canonical_slug": "anthropic/claude-4.1-opus-20250805",
@@ -179,6 +179,51 @@
           "completion_per_1m": 0.5,
           "input_cache_read_per_1m": 0.01,
           "blended_75_25_per_1m": 0.2
+        }
+      ]
+    },
+    "anthropic/claude-mythos-5-20260609": {
+      "canonical_slug": "anthropic/claude-mythos-5-20260609",
+      "model_id": "anthropic/claude-mythos-5",
+      "model_name": "Anthropic: Claude Mythos 5",
+      "first_seen": "2026-12-05",
+      "points": [
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 10.0,
+          "completion_per_1m": 50.0,
+          "input_cache_read_per_1m": 1.0,
+          "blended_75_25_per_1m": 20.0
+        }
+      ]
+    },
+    "anthropic/claude-mythos-5.1-20260901": {
+      "canonical_slug": "anthropic/claude-mythos-5.1-20260901",
+      "model_id": "anthropic/claude-mythos-5.1",
+      "model_name": "Anthropic: Claude Mythos 5.1",
+      "first_seen": "2026-12-05",
+      "points": [
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 10.0,
+          "completion_per_1m": 50.0,
+          "input_cache_read_per_1m": 0.25,
+          "blended_75_25_per_1m": 20.0
+        }
+      ]
+    },
+    "anthropic/claude-mythos-5.2-20261109": {
+      "canonical_slug": "anthropic/claude-mythos-5.2-20261109",
+      "model_id": "anthropic/claude-mythos-5.2",
+      "model_name": "Anthropic: Claude Mythos 5.2",
+      "first_seen": "2026-12-05",
+      "points": [
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 8.0,
+          "completion_per_1m": 40.0,
+          "input_cache_read_per_1m": 0.2,
+          "blended_75_25_per_1m": 16.0
         }
       ]
     },
@@ -418,6 +463,13 @@
           "completion_per_1m": 0.8,
           "input_cache_read_per_1m": 0.14,
           "blended_75_25_per_1m": 0.39425
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.28,
+          "completion_per_1m": 0.42,
+          "input_cache_read_per_1m": 0.028,
+          "blended_75_25_per_1m": 0.315
         }
       ]
     },
@@ -535,6 +587,13 @@
           "completion_per_1m": 1.5217,
           "input_cache_read_per_1m": 0.2,
           "blended_75_25_per_1m": 1.016815
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.89,
+          "completion_per_1m": 1.5069,
+          "input_cache_read_per_1m": 0.2,
+          "blended_75_25_per_1m": 1.044225
         }
       ]
     },
@@ -564,6 +623,13 @@
           "completion_per_1m": 4.4,
           "input_cache_read_per_1m": 0.22,
           "blended_75_25_per_1m": 1.268375
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.1307,
+          "completion_per_1m": 4.4,
+          "input_cache_read_per_1m": 0.13,
+          "blended_75_25_per_1m": 1.198025
         }
       ]
     },
@@ -1065,6 +1131,13 @@
           "completion_per_1m": 0.3,
           "input_cache_read_per_1m": 0.05,
           "blended_75_25_per_1m": 0.1425
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.0675,
+          "completion_per_1m": 0.225,
+          "input_cache_read_per_1m": 0.0375,
+          "blended_75_25_per_1m": 0.106875
         }
       ]
     },
@@ -1237,6 +1310,13 @@
           "completion_per_1m": 0.6,
           "input_cache_read_per_1m": 0.015,
           "blended_75_25_per_1m": 0.2625
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.075,
+          "completion_per_1m": 0.3,
+          "input_cache_read_per_1m": 0.0075,
+          "blended_75_25_per_1m": 0.13125
         }
       ]
     },
@@ -1589,6 +1669,13 @@
           "completion_per_1m": 3.41,
           "input_cache_read_per_1m": 0.15,
           "blended_75_25_per_1m": 1.34
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.95,
+          "completion_per_1m": 4.0,
+          "input_cache_read_per_1m": 0.16,
+          "blended_75_25_per_1m": 1.7125
         }
       ]
     },
@@ -1619,6 +1706,13 @@
           "completion_per_1m": 16.0,
           "input_cache_read_per_1m": 0.182,
           "blended_75_25_per_1m": 4.144
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.192,
+          "completion_per_1m": 15.9,
+          "input_cache_read_per_1m": 0.182,
+          "blended_75_25_per_1m": 4.119
         }
       ]
     },
@@ -2146,6 +2240,21 @@
         }
       ]
     },
+    "openai/gpt-5.6-cyber-20260807": {
+      "canonical_slug": "openai/gpt-5.6-cyber-20260807",
+      "model_id": "openai/gpt-5.6-cyber",
+      "model_name": "OpenAI: GPT-5.6 Cyber",
+      "first_seen": "2026-12-05",
+      "points": [
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 12.5,
+          "completion_per_1m": 75.0,
+          "input_cache_read_per_1m": 1.25,
+          "blended_75_25_per_1m": 28.125
+        }
+      ]
+    },
     "openai/gpt-5.6-luna-20260709": {
       "canonical_slug": "openai/gpt-5.6-luna-20260709",
       "model_id": "openai/gpt-5.6-luna",
@@ -2480,6 +2589,13 @@
           "completion_per_1m": 0.187,
           "input_cache_read_per_1m": 0.03,
           "blended_75_25_per_1m": 0.06925
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.09,
+          "completion_per_1m": 0.36,
+          "input_cache_read_per_1m": null,
+          "blended_75_25_per_1m": 0.1575
         }
       ]
     },
@@ -2855,6 +2971,13 @@
           "completion_per_1m": 0.125,
           "input_cache_read_per_1m": 0.0765,
           "blended_75_25_per_1m": 0.095
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.083,
+          "completion_per_1m": 0.122,
+          "input_cache_read_per_1m": 0.075,
+          "blended_75_25_per_1m": 0.09275
         }
       ]
     },
@@ -2951,6 +3074,13 @@
           "completion_per_1m": 0.9,
           "input_cache_read_per_1m": 0.108,
           "blended_75_25_per_1m": 0.315
+        },
+        {
+          "date": "2026-12-05",
+          "prompt_per_1m": 0.102,
+          "completion_per_1m": 0.765,
+          "input_cache_read_per_1m": 0.092,
+          "blended_75_25_per_1m": 0.26775
         }
       ]
     },
@@ -3525,6 +3655,156 @@
     }
   },
   "events": [
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-04",
+      "canonical_slug": "deepseek/deepseek-v3.2-20251201",
+      "model_id": "deepseek/deepseek-v3.2",
+      "model_name": "DeepSeek: DeepSeek V3.2",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.259,
+      "new_prompt_per_1m": 0.28,
+      "previous_completion_per_1m": 0.8,
+      "new_completion_per_1m": 0.42,
+      "previous_blended_75_25_per_1m": 0.39425,
+      "new_blended_75_25_per_1m": 0.315,
+      "blended_change_pct": -20.1
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-04",
+      "canonical_slug": "deepseek/deepseek-v4-pro-20260423",
+      "model_id": "deepseek/deepseek-v4-pro",
+      "model_name": "DeepSeek: DeepSeek V4 Pro 0423",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.84852,
+      "new_prompt_per_1m": 0.89,
+      "previous_completion_per_1m": 1.5217,
+      "new_completion_per_1m": 1.5069,
+      "previous_blended_75_25_per_1m": 1.016815,
+      "new_blended_75_25_per_1m": 1.044225,
+      "blended_change_pct": 2.7
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-04",
+      "canonical_slug": "deepseek/deepseek-v4-pro-20260813",
+      "model_id": "deepseek/deepseek-v4-pro-0813",
+      "model_name": "DeepSeek: DeepSeek V4 Pro 0813",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.2245,
+      "new_prompt_per_1m": 0.1307,
+      "previous_completion_per_1m": 4.4,
+      "new_completion_per_1m": 4.4,
+      "previous_blended_75_25_per_1m": 1.268375,
+      "new_blended_75_25_per_1m": 1.198025,
+      "blended_change_pct": -5.55
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-03",
+      "canonical_slug": "google/gemma-4-26b-a4b-it-20260403",
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "model_name": "Google: Gemma 4 26B A4B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.09,
+      "new_prompt_per_1m": 0.0675,
+      "previous_completion_per_1m": 0.3,
+      "new_completion_per_1m": 0.225,
+      "previous_blended_75_25_per_1m": 0.1425,
+      "new_blended_75_25_per_1m": 0.106875,
+      "blended_change_pct": -25.0
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-03",
+      "canonical_slug": "minimax/minimax-m3.1-flash-20261019",
+      "model_id": "minimax/minimax-m3.1-flash",
+      "model_name": "MiniMax: MiniMax M3.1 Flash",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.15,
+      "new_prompt_per_1m": 0.075,
+      "previous_completion_per_1m": 0.6,
+      "new_completion_per_1m": 0.3,
+      "previous_blended_75_25_per_1m": 0.2625,
+      "new_blended_75_25_per_1m": 0.13125,
+      "blended_change_pct": -50.0
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "moonshotai/kimi-k2.6-20260420",
+      "model_id": "moonshotai/kimi-k2.6",
+      "model_name": "MoonshotAI: Kimi K2.6",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.65,
+      "new_prompt_per_1m": 0.95,
+      "previous_completion_per_1m": 3.41,
+      "new_completion_per_1m": 4.0,
+      "previous_blended_75_25_per_1m": 1.34,
+      "new_blended_75_25_per_1m": 1.7125,
+      "blended_change_pct": 27.8
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "moonshotai/kimi-k3-20260715",
+      "model_id": "moonshotai/kimi-k3",
+      "model_name": "MoonshotAI: Kimi K3",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.192,
+      "new_prompt_per_1m": 0.192,
+      "previous_completion_per_1m": 16.0,
+      "new_completion_per_1m": 15.9,
+      "previous_blended_75_25_per_1m": 4.144,
+      "new_blended_75_25_per_1m": 4.119,
+      "blended_change_pct": -0.6
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-02",
+      "canonical_slug": "openai/gpt-oss-120b",
+      "model_id": "openai/gpt-oss-120b",
+      "model_name": "OpenAI: gpt-oss-120b",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.03,
+      "new_prompt_per_1m": 0.09,
+      "previous_completion_per_1m": 0.187,
+      "new_completion_per_1m": 0.36,
+      "previous_blended_75_25_per_1m": 0.06925,
+      "new_blended_75_25_per_1m": 0.1575,
+      "blended_change_pct": 127.44
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "qwen/qwen3.5-9b-20260310",
+      "model_id": "qwen/qwen3.5-9b",
+      "model_name": "Qwen: Qwen3.5-9B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.085,
+      "new_prompt_per_1m": 0.083,
+      "previous_completion_per_1m": 0.125,
+      "new_completion_per_1m": 0.122,
+      "previous_blended_75_25_per_1m": 0.095,
+      "new_blended_75_25_per_1m": 0.09275,
+      "blended_change_pct": -2.37
+    },
+    {
+      "date": "2026-12-05",
+      "previous_date": "2026-12-04",
+      "canonical_slug": "qwen/qwen3.6-35b-a3b-20260415",
+      "model_id": "qwen/qwen3.6-35b-a3b",
+      "model_name": "Qwen: Qwen3.6 35B A3B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.12,
+      "new_prompt_per_1m": 0.102,
+      "previous_completion_per_1m": 0.9,
+      "new_completion_per_1m": 0.765,
+      "previous_blended_75_25_per_1m": 0.315,
+      "new_blended_75_25_per_1m": 0.26775,
+      "blended_change_pct": -15.0
+    },
     {
       "date": "2026-12-04",
       "previous_date": "2026-12-01",
