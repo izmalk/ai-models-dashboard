@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_date": "2026-12-10",
+  "updated_date": "2026-12-11",
   "series": {
     "anthropic/claude-4.1-opus-20250805": {
       "canonical_slug": "anthropic/claude-4.1-opus-20250805",
@@ -650,6 +650,13 @@
           "completion_per_1m": 1.5157,
           "input_cache_read_per_1m": 0.22,
           "blended_75_25_per_1m": 0.831527
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.46151,
+          "completion_per_1m": 1.5157,
+          "input_cache_read_per_1m": 0.23,
+          "blended_75_25_per_1m": 0.725057
         }
       ]
     },
@@ -750,6 +757,13 @@
           "completion_per_1m": 0.48,
           "input_cache_read_per_1m": 0.0024,
           "blended_75_25_per_1m": 0.21
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.05,
+          "completion_per_1m": 0.48,
+          "input_cache_read_per_1m": 0.018,
+          "blended_75_25_per_1m": 0.1575
         }
       ]
     },
@@ -1300,6 +1314,13 @@
           "completion_per_1m": 0.120553,
           "input_cache_read_per_1m": 0.009225,
           "blended_75_25_per_1m": 0.054797
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.0675,
+          "completion_per_1m": 0.2025,
+          "input_cache_read_per_1m": 0.03375,
+          "blended_75_25_per_1m": 0.10125
         }
       ]
     },
@@ -1838,6 +1859,13 @@
           "completion_per_1m": 4.0,
           "input_cache_read_per_1m": 0.16,
           "blended_75_25_per_1m": 1.7125
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.65,
+          "completion_per_1m": 3.41,
+          "input_cache_read_per_1m": 0.15,
+          "blended_75_25_per_1m": 1.34
         }
       ]
     },
@@ -2136,6 +2164,13 @@
           "completion_per_1m": 2.0,
           "input_cache_read_per_1m": 0.025,
           "blended_75_25_per_1m": 0.6875
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.25,
+          "completion_per_1m": 2.0,
+          "input_cache_read_per_1m": 0.03,
+          "blended_75_25_per_1m": 0.6875
         }
       ]
     },
@@ -2150,6 +2185,13 @@
           "prompt_per_1m": 0.05,
           "completion_per_1m": 0.4,
           "input_cache_read_per_1m": 0.005,
+          "blended_75_25_per_1m": 0.1375
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.05,
+          "completion_per_1m": 0.4,
+          "input_cache_read_per_1m": 0.01,
           "blended_75_25_per_1m": 0.1375
         }
       ]
@@ -2473,6 +2515,13 @@
           "completion_per_1m": 33.0,
           "input_cache_read_per_1m": 0.55,
           "blended_75_25_per_1m": 12.375
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 5.0,
+          "completion_per_1m": 30.0,
+          "input_cache_read_per_1m": 0.5,
+          "blended_75_25_per_1m": 11.25
         }
       ]
     },
@@ -2728,6 +2777,21 @@
           "completion_per_1m": 10.0,
           "input_cache_read_per_1m": 0.1,
           "blended_75_25_per_1m": 4.0
+        }
+      ]
+    },
+    "openai/gpt-6.3-astra-20261211": {
+      "canonical_slug": "openai/gpt-6.3-astra-20261211",
+      "model_id": "openai/gpt-6.3-astra",
+      "model_name": "OpenAI: GPT-6.3 Astra",
+      "first_seen": "2026-12-11",
+      "points": [
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 8.0,
+          "completion_per_1m": 40.0,
+          "input_cache_read_per_1m": 0.4,
+          "blended_75_25_per_1m": 16.0
         }
       ]
     },
@@ -3048,6 +3112,13 @@
           "completion_per_1m": 1.1,
           "input_cache_read_per_1m": 0.07,
           "blended_75_25_per_1m": 0.35
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.09,
+          "completion_per_1m": 1.1,
+          "input_cache_read_per_1m": null,
+          "blended_75_25_per_1m": 0.3425
         }
       ]
     },
@@ -3210,6 +3281,13 @@
           "completion_per_1m": 0.125,
           "input_cache_read_per_1m": 0.0765,
           "blended_75_25_per_1m": 0.095
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.083,
+          "completion_per_1m": 0.122,
+          "input_cache_read_per_1m": 0.075,
+          "blended_75_25_per_1m": 0.09275
         }
       ]
     },
@@ -3369,6 +3447,13 @@
           "completion_per_1m": 0.867,
           "input_cache_read_per_1m": 0.104,
           "blended_75_25_per_1m": 0.30375
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.116,
+          "completion_per_1m": 0.872,
+          "input_cache_read_per_1m": 0.105,
+          "blended_75_25_per_1m": 0.305
         }
       ]
     },
@@ -3481,6 +3566,13 @@
           "completion_per_1m": 1.96,
           "input_cache_read_per_1m": 0.059,
           "blended_75_25_per_1m": 0.535
+        },
+        {
+          "date": "2026-12-11",
+          "prompt_per_1m": 0.04,
+          "completion_per_1m": 1.35,
+          "input_cache_read_per_1m": 0.018,
+          "blended_75_25_per_1m": 0.3675
         }
       ]
     },
@@ -4006,6 +4098,171 @@
     }
   },
   "events": [
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-10",
+      "canonical_slug": "deepseek/deepseek-v4-pro-20260423",
+      "model_id": "deepseek/deepseek-v4-pro",
+      "model_name": "DeepSeek: DeepSeek V4 Pro 0423",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.60347,
+      "new_prompt_per_1m": 0.46151,
+      "previous_completion_per_1m": 1.5157,
+      "new_completion_per_1m": 1.5157,
+      "previous_blended_75_25_per_1m": 0.831527,
+      "new_blended_75_25_per_1m": 0.725057,
+      "blended_change_pct": -12.8
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-09",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
+      "model_id": "deepseek/deepseek-v4.1-flash",
+      "model_name": "DeepSeek: DeepSeek V4.1 Flash",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.12,
+      "new_prompt_per_1m": 0.05,
+      "previous_completion_per_1m": 0.48,
+      "new_completion_per_1m": 0.48,
+      "previous_blended_75_25_per_1m": 0.21,
+      "new_blended_75_25_per_1m": 0.1575,
+      "blended_change_pct": -25.0
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-10",
+      "canonical_slug": "google/gemma-4-26b-a4b-it-20260403",
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "model_name": "Google: Gemma 4 26B A4B",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.032878,
+      "new_prompt_per_1m": 0.0675,
+      "previous_completion_per_1m": 0.120553,
+      "new_completion_per_1m": 0.2025,
+      "previous_blended_75_25_per_1m": 0.054797,
+      "new_blended_75_25_per_1m": 0.10125,
+      "blended_change_pct": 84.77
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-05",
+      "canonical_slug": "moonshotai/kimi-k2.6-20260420",
+      "model_id": "moonshotai/kimi-k2.6",
+      "model_name": "MoonshotAI: Kimi K2.6",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.95,
+      "new_prompt_per_1m": 0.65,
+      "previous_completion_per_1m": 4.0,
+      "new_completion_per_1m": 3.41,
+      "previous_blended_75_25_per_1m": 1.7125,
+      "new_blended_75_25_per_1m": 1.34,
+      "blended_change_pct": -21.75
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "openai/gpt-5-mini-2025-08-07",
+      "model_id": "openai/gpt-5-mini",
+      "model_name": "OpenAI: GPT-5 Mini",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.25,
+      "new_prompt_per_1m": 0.25,
+      "previous_completion_per_1m": 2.0,
+      "new_completion_per_1m": 2.0,
+      "previous_blended_75_25_per_1m": 0.6875,
+      "new_blended_75_25_per_1m": 0.6875,
+      "blended_change_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "openai/gpt-5-nano-2025-08-07",
+      "model_id": "openai/gpt-5-nano",
+      "model_name": "OpenAI: GPT-5 Nano",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.05,
+      "new_prompt_per_1m": 0.05,
+      "previous_completion_per_1m": 0.4,
+      "new_completion_per_1m": 0.4,
+      "previous_blended_75_25_per_1m": 0.1375,
+      "new_blended_75_25_per_1m": 0.1375,
+      "blended_change_pct": 0.0
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-08",
+      "canonical_slug": "openai/gpt-5.6-sol-20260709",
+      "model_id": "openai/gpt-5.6-sol",
+      "model_name": "OpenAI: GPT-5.6 Sol",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 5.5,
+      "new_prompt_per_1m": 5.0,
+      "previous_completion_per_1m": 33.0,
+      "new_completion_per_1m": 30.0,
+      "previous_blended_75_25_per_1m": 12.375,
+      "new_blended_75_25_per_1m": 11.25,
+      "blended_change_pct": -9.09
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "qwen/qwen3-next-80b-a3b-instruct-2509",
+      "model_id": "qwen/qwen3-next-80b-a3b-instruct",
+      "model_name": "Qwen: Qwen3 Next 80B A3B Instruct",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.1,
+      "new_prompt_per_1m": 0.09,
+      "previous_completion_per_1m": 1.1,
+      "new_completion_per_1m": 1.1,
+      "previous_blended_75_25_per_1m": 0.35,
+      "new_blended_75_25_per_1m": 0.3425,
+      "blended_change_pct": -2.14
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-10",
+      "canonical_slug": "qwen/qwen3.5-9b-20260310",
+      "model_id": "qwen/qwen3.5-9b",
+      "model_name": "Qwen: Qwen3.5-9B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.085,
+      "new_prompt_per_1m": 0.083,
+      "previous_completion_per_1m": 0.125,
+      "new_completion_per_1m": 0.122,
+      "previous_blended_75_25_per_1m": 0.095,
+      "new_blended_75_25_per_1m": 0.09275,
+      "blended_change_pct": -2.37
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-10",
+      "canonical_slug": "qwen/qwen3.6-35b-a3b-20260415",
+      "model_id": "qwen/qwen3.6-35b-a3b",
+      "model_name": "Qwen: Qwen3.6 35B A3B",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.116,
+      "new_prompt_per_1m": 0.116,
+      "previous_completion_per_1m": 0.867,
+      "new_completion_per_1m": 0.872,
+      "previous_blended_75_25_per_1m": 0.30375,
+      "new_blended_75_25_per_1m": 0.305,
+      "blended_change_pct": 0.41
+    },
+    {
+      "date": "2026-12-11",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "qwen/qwen3.8-27b-20260814",
+      "model_id": "qwen/qwen3.8-27b",
+      "model_name": "Qwen: Qwen3.8 27B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.06,
+      "new_prompt_per_1m": 0.04,
+      "previous_completion_per_1m": 1.96,
+      "new_completion_per_1m": 1.35,
+      "previous_blended_75_25_per_1m": 0.535,
+      "new_blended_75_25_per_1m": 0.3675,
+      "blended_change_pct": -31.31
+    },
     {
       "date": "2026-12-10",
       "previous_date": "2026-12-09",
