@@ -681,10 +681,10 @@
         },
         {
           "date": "2026-12-16",
-          "prompt_per_1m": 0.56122,
-          "completion_per_1m": 1.5451,
-          "input_cache_read_per_1m": 0.22,
-          "blended_75_25_per_1m": 0.80719
+          "prompt_per_1m": 0.814586,
+          "completion_per_1m": 1.5369,
+          "input_cache_read_per_1m": 0.2,
+          "blended_75_25_per_1m": 0.995165
         }
       ]
     },
@@ -745,10 +745,10 @@
         },
         {
           "date": "2026-12-16",
-          "prompt_per_1m": 1.32,
-          "completion_per_1m": 3.96,
-          "input_cache_read_per_1m": 0.044,
-          "blended_75_25_per_1m": 1.98
+          "prompt_per_1m": 0.66,
+          "completion_per_1m": 1.98,
+          "input_cache_read_per_1m": 0.022,
+          "blended_75_25_per_1m": 0.99
         }
       ]
     },
@@ -856,6 +856,13 @@
           "completion_per_1m": 0.5,
           "input_cache_read_per_1m": 0.01,
           "blended_75_25_per_1m": 0.152
+        },
+        {
+          "date": "2026-12-16",
+          "prompt_per_1m": 0.045,
+          "completion_per_1m": 0.25,
+          "input_cache_read_per_1m": 0.0025,
+          "blended_75_25_per_1m": 0.09625
         }
       ]
     },
@@ -874,10 +881,10 @@
         },
         {
           "date": "2026-12-16",
-          "prompt_per_1m": 0.3,
-          "completion_per_1m": 1.2,
-          "input_cache_read_per_1m": 0.006,
-          "blended_75_25_per_1m": 0.525
+          "prompt_per_1m": 0.15,
+          "completion_per_1m": 0.6,
+          "input_cache_read_per_1m": 0.003,
+          "blended_75_25_per_1m": 0.2625
         }
       ]
     },
@@ -1420,6 +1427,13 @@
           "completion_per_1m": 0.2295,
           "input_cache_read_per_1m": 0.03825,
           "blended_75_25_per_1m": 0.11475
+        },
+        {
+          "date": "2026-12-16",
+          "prompt_per_1m": 0.09,
+          "completion_per_1m": 0.27,
+          "input_cache_read_per_1m": 0.045,
+          "blended_75_25_per_1m": 0.135
         }
       ]
     },
@@ -1606,6 +1620,13 @@
           "completion_per_1m": 0.6,
           "input_cache_read_per_1m": 0.015,
           "blended_75_25_per_1m": 0.2625
+        },
+        {
+          "date": "2026-12-16",
+          "prompt_per_1m": 0.075,
+          "completion_per_1m": 0.3,
+          "input_cache_read_per_1m": 0.0075,
+          "blended_75_25_per_1m": 0.13125
         }
       ]
     },
@@ -3260,6 +3281,13 @@
           "completion_per_1m": 1.1,
           "input_cache_read_per_1m": null,
           "blended_75_25_per_1m": 0.3425
+        },
+        {
+          "date": "2026-12-16",
+          "prompt_per_1m": 0.1,
+          "completion_per_1m": 1.1,
+          "input_cache_read_per_1m": 0.07,
+          "blended_75_25_per_1m": 0.35
         }
       ]
     },
@@ -3282,6 +3310,13 @@
           "completion_per_1m": 0.88,
           "input_cache_read_per_1m": 0.11,
           "blended_75_25_per_1m": 0.37
+        },
+        {
+          "date": "2026-12-16",
+          "prompt_per_1m": 0.21,
+          "completion_per_1m": 1.9,
+          "input_cache_read_per_1m": 0.1,
+          "blended_75_25_per_1m": 0.6325
         }
       ]
     },
@@ -3360,10 +3395,10 @@
         },
         {
           "date": "2026-12-16",
-          "prompt_per_1m": 0.15,
-          "completion_per_1m": 1.0,
-          "input_cache_read_per_1m": 0.05,
-          "blended_75_25_per_1m": 0.3625
+          "prompt_per_1m": 0.065,
+          "completion_per_1m": 0.75,
+          "input_cache_read_per_1m": 0.0325,
+          "blended_75_25_per_1m": 0.23625
         }
       ]
     },
@@ -3457,13 +3492,6 @@
           "completion_per_1m": 0.125,
           "input_cache_read_per_1m": 0.0765,
           "blended_75_25_per_1m": 0.095
-        },
-        {
-          "date": "2026-12-16",
-          "prompt_per_1m": 0.071,
-          "completion_per_1m": 0.104,
-          "input_cache_read_per_1m": 0.064,
-          "blended_75_25_per_1m": 0.07925
         }
       ]
     },
@@ -4422,14 +4450,14 @@
       "canonical_slug": "deepseek/deepseek-v4-pro-20260423",
       "model_id": "deepseek/deepseek-v4-pro",
       "model_name": "DeepSeek: DeepSeek V4 Pro 0423",
-      "event_type": "price_decrease",
+      "event_type": "price_increase",
       "previous_prompt_per_1m": 0.70825,
-      "new_prompt_per_1m": 0.56122,
+      "new_prompt_per_1m": 0.814586,
       "previous_completion_per_1m": 1.5013,
-      "new_completion_per_1m": 1.5451,
+      "new_completion_per_1m": 1.5369,
       "previous_blended_75_25_per_1m": 0.906513,
-      "new_blended_75_25_per_1m": 0.80719,
-      "blended_change_pct": -10.96
+      "new_blended_75_25_per_1m": 0.995165,
+      "blended_change_pct": 9.78
     },
     {
       "date": "2026-12-16",
@@ -4439,12 +4467,27 @@
       "model_name": "DeepSeek: DeepSeek V4 Pro 0813",
       "event_type": "price_increase",
       "previous_prompt_per_1m": 0.55,
-      "new_prompt_per_1m": 1.32,
+      "new_prompt_per_1m": 0.66,
       "previous_completion_per_1m": 2.0,
-      "new_completion_per_1m": 3.96,
+      "new_completion_per_1m": 1.98,
       "previous_blended_75_25_per_1m": 0.9125,
-      "new_blended_75_25_per_1m": 1.98,
-      "blended_change_pct": 116.99
+      "new_blended_75_25_per_1m": 0.99,
+      "blended_change_pct": 8.49
+    },
+    {
+      "date": "2026-12-16",
+      "previous_date": "2026-12-15",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-20261017",
+      "model_id": "deepseek/deepseek-v4.1-flash-1017",
+      "model_name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.036,
+      "new_prompt_per_1m": 0.045,
+      "previous_completion_per_1m": 0.5,
+      "new_completion_per_1m": 0.25,
+      "previous_blended_75_25_per_1m": 0.152,
+      "new_blended_75_25_per_1m": 0.09625,
+      "blended_change_pct": -36.68
     },
     {
       "date": "2026-12-16",
@@ -4454,12 +4497,42 @@
       "model_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
       "event_type": "price_increase",
       "previous_prompt_per_1m": 0.1,
-      "new_prompt_per_1m": 0.3,
+      "new_prompt_per_1m": 0.15,
       "previous_completion_per_1m": 0.4,
-      "new_completion_per_1m": 1.2,
+      "new_completion_per_1m": 0.6,
       "previous_blended_75_25_per_1m": 0.175,
-      "new_blended_75_25_per_1m": 0.525,
-      "blended_change_pct": 200.0
+      "new_blended_75_25_per_1m": 0.2625,
+      "blended_change_pct": 50.0
+    },
+    {
+      "date": "2026-12-16",
+      "previous_date": "2026-12-15",
+      "canonical_slug": "google/gemma-4-26b-a4b-it-20260403",
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "model_name": "Google: Gemma 4 26B A4B",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.0765,
+      "new_prompt_per_1m": 0.09,
+      "previous_completion_per_1m": 0.2295,
+      "new_completion_per_1m": 0.27,
+      "previous_blended_75_25_per_1m": 0.11475,
+      "new_blended_75_25_per_1m": 0.135,
+      "blended_change_pct": 17.65
+    },
+    {
+      "date": "2026-12-16",
+      "previous_date": "2026-12-15",
+      "canonical_slug": "minimax/minimax-m3.1-flash-20261019",
+      "model_id": "minimax/minimax-m3.1-flash",
+      "model_name": "MiniMax: MiniMax M3.1 Flash",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.15,
+      "new_prompt_per_1m": 0.075,
+      "previous_completion_per_1m": 0.6,
+      "new_completion_per_1m": 0.3,
+      "previous_blended_75_25_per_1m": 0.2625,
+      "new_blended_75_25_per_1m": 0.13125,
+      "blended_change_pct": -50.0
     },
     {
       "date": "2026-12-16",
@@ -4478,33 +4551,48 @@
     },
     {
       "date": "2026-12-16",
+      "previous_date": "2026-12-11",
+      "canonical_slug": "qwen/qwen3-next-80b-a3b-instruct-2509",
+      "model_id": "qwen/qwen3-next-80b-a3b-instruct",
+      "model_name": "Qwen: Qwen3 Next 80B A3B Instruct",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.09,
+      "new_prompt_per_1m": 0.1,
+      "previous_completion_per_1m": 1.1,
+      "new_completion_per_1m": 1.1,
+      "previous_blended_75_25_per_1m": 0.3425,
+      "new_blended_75_25_per_1m": 0.35,
+      "blended_change_pct": 2.19
+    },
+    {
+      "date": "2026-12-16",
+      "previous_date": "2026-12-13",
+      "canonical_slug": "qwen/qwen3-vl-235b-a22b-instruct",
+      "model_id": "qwen/qwen3-vl-235b-a22b-instruct",
+      "model_name": "Qwen: Qwen3 VL 235B A22B Instruct",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.2,
+      "new_prompt_per_1m": 0.21,
+      "previous_completion_per_1m": 0.88,
+      "new_completion_per_1m": 1.9,
+      "previous_blended_75_25_per_1m": 0.37,
+      "new_blended_75_25_per_1m": 0.6325,
+      "blended_change_pct": 70.95
+    },
+    {
+      "date": "2026-12-16",
       "previous_date": "2026-12-01",
       "canonical_slug": "qwen/qwen3.5-35b-a3b-20260224",
       "model_id": "qwen/qwen3.5-35b-a3b",
       "model_name": "Qwen: Qwen3.5-35B-A3B",
-      "event_type": "price_increase",
-      "previous_prompt_per_1m": 0.14,
-      "new_prompt_per_1m": 0.15,
-      "previous_completion_per_1m": 1.0,
-      "new_completion_per_1m": 1.0,
-      "previous_blended_75_25_per_1m": 0.355,
-      "new_blended_75_25_per_1m": 0.3625,
-      "blended_change_pct": 2.11
-    },
-    {
-      "date": "2026-12-16",
-      "previous_date": "2026-12-12",
-      "canonical_slug": "qwen/qwen3.5-9b-20260310",
-      "model_id": "qwen/qwen3.5-9b",
-      "model_name": "Qwen: Qwen3.5-9B",
       "event_type": "price_decrease",
-      "previous_prompt_per_1m": 0.085,
-      "new_prompt_per_1m": 0.071,
-      "previous_completion_per_1m": 0.125,
-      "new_completion_per_1m": 0.104,
-      "previous_blended_75_25_per_1m": 0.095,
-      "new_blended_75_25_per_1m": 0.07925,
-      "blended_change_pct": -16.58
+      "previous_prompt_per_1m": 0.14,
+      "new_prompt_per_1m": 0.065,
+      "previous_completion_per_1m": 1.0,
+      "new_completion_per_1m": 0.75,
+      "previous_blended_75_25_per_1m": 0.355,
+      "new_blended_75_25_per_1m": 0.23625,
+      "blended_change_pct": -33.45
     },
     {
       "date": "2026-12-16",
