@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_date": "2026-12-18",
+  "updated_date": "2026-12-19",
   "series": {
     "anthropic/claude-4.1-opus-20250805": {
       "canonical_slug": "anthropic/claude-4.1-opus-20250805",
@@ -395,6 +395,13 @@
           "completion_per_1m": 0.89,
           "input_cache_read_per_1m": null,
           "blended_75_25_per_1m": 0.4625
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.2574,
+          "completion_per_1m": 1.0287,
+          "input_cache_read_per_1m": null,
+          "blended_75_25_per_1m": 0.450225
         }
       ]
     },
@@ -706,6 +713,13 @@
           "completion_per_1m": 1.5082,
           "input_cache_read_per_1m": 0.2,
           "blended_75_25_per_1m": 1.043191
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.881228,
+          "completion_per_1m": 1.5082,
+          "input_cache_read_per_1m": 0.2,
+          "blended_75_25_per_1m": 1.037971
         }
       ]
     },
@@ -927,6 +941,13 @@
           "completion_per_1m": 0.55,
           "input_cache_read_per_1m": 0.0135,
           "blended_75_25_per_1m": 0.163
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.15,
+          "completion_per_1m": 0.6,
+          "input_cache_read_per_1m": 0.003,
+          "blended_75_25_per_1m": 0.2625
         }
       ]
     },
@@ -1260,6 +1281,21 @@
         }
       ]
     },
+    "google/gemini-helium-20261218": {
+      "canonical_slug": "google/gemini-helium-20261218",
+      "model_id": "google/gemini-helium",
+      "model_name": "Google: Gemini Helium",
+      "first_seen": "2026-12-19",
+      "points": [
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 1.5,
+          "completion_per_1m": 7.5,
+          "input_cache_read_per_1m": 0.075,
+          "blended_75_25_per_1m": 3.0
+        }
+      ]
+    },
     "google/gemini-nano-banana-2.1-20261006": {
       "canonical_slug": "google/gemini-nano-banana-2.1-20261006",
       "model_id": "google/gemini-nano-banana-2.1",
@@ -1483,6 +1519,13 @@
           "completion_per_1m": 0.120553,
           "input_cache_read_per_1m": 0.009225,
           "blended_75_25_per_1m": 0.054797
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.05625,
+          "completion_per_1m": 0.16875,
+          "input_cache_read_per_1m": 0.028125,
+          "blended_75_25_per_1m": 0.084375
         }
       ]
     },
@@ -3091,6 +3134,13 @@
           "completion_per_1m": 0.36,
           "input_cache_read_per_1m": null,
           "blended_75_25_per_1m": 0.1575
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.037,
+          "completion_per_1m": 0.17,
+          "input_cache_read_per_1m": 0.0185,
+          "blended_75_25_per_1m": 0.07025
         }
       ]
     },
@@ -3592,6 +3642,13 @@
           "completion_per_1m": 0.125,
           "input_cache_read_per_1m": 0.0765,
           "blended_75_25_per_1m": 0.095
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.049,
+          "completion_per_1m": 0.072,
+          "input_cache_read_per_1m": 0.044,
+          "blended_75_25_per_1m": 0.05475
         }
       ]
     },
@@ -3954,6 +4011,13 @@
           "completion_per_1m": 1.35,
           "input_cache_read_per_1m": 0.018,
           "blended_75_25_per_1m": 0.3675
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.06,
+          "completion_per_1m": 1.96,
+          "input_cache_read_per_1m": 0.059,
+          "blended_75_25_per_1m": 0.535
         }
       ]
     },
@@ -4079,6 +4143,13 @@
           "completion_per_1m": 0.36,
           "input_cache_read_per_1m": 0.003,
           "blended_75_25_per_1m": 0.135
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.02,
+          "completion_per_1m": 0.15,
+          "input_cache_read_per_1m": null,
+          "blended_75_25_per_1m": 0.0525
         }
       ]
     },
@@ -4295,6 +4366,13 @@
           "completion_per_1m": 2.2,
           "input_cache_read_per_1m": 0.11,
           "blended_75_25_per_1m": 1.0
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.4,
+          "completion_per_1m": 1.75,
+          "input_cache_read_per_1m": 0.08,
+          "blended_75_25_per_1m": 0.7375
         }
       ]
     },
@@ -4325,6 +4403,13 @@
           "completion_per_1m": 3.2,
           "input_cache_read_per_1m": 0.2,
           "blended_75_25_per_1m": 1.55
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.6,
+          "completion_per_1m": 1.92,
+          "input_cache_read_per_1m": 0.12,
+          "blended_75_25_per_1m": 0.93
         }
       ]
     },
@@ -4390,6 +4475,13 @@
           "completion_per_1m": 4.4,
           "input_cache_read_per_1m": 0.26,
           "blended_75_25_per_1m": 2.15
+        },
+        {
+          "date": "2026-12-19",
+          "prompt_per_1m": 0.94,
+          "completion_per_1m": 2.95,
+          "input_cache_read_per_1m": 0.17014,
+          "blended_75_25_per_1m": 1.4425
         }
       ]
     },
@@ -4592,6 +4684,171 @@
     }
   },
   "events": [
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-18",
+      "canonical_slug": "deepseek/deepseek-chat-v3",
+      "model_id": "deepseek/deepseek-chat",
+      "model_name": "DeepSeek: DeepSeek V3",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.32,
+      "new_prompt_per_1m": 0.2574,
+      "previous_completion_per_1m": 0.89,
+      "new_completion_per_1m": 1.0287,
+      "previous_blended_75_25_per_1m": 0.4625,
+      "new_blended_75_25_per_1m": 0.450225,
+      "blended_change_pct": -2.65
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-17",
+      "canonical_slug": "deepseek/deepseek-v4-pro-20260423",
+      "model_id": "deepseek/deepseek-v4-pro",
+      "model_name": "DeepSeek: DeepSeek V4 Pro 0423",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.888188,
+      "new_prompt_per_1m": 0.881228,
+      "previous_completion_per_1m": 1.5082,
+      "new_completion_per_1m": 1.5082,
+      "previous_blended_75_25_per_1m": 1.043191,
+      "new_blended_75_25_per_1m": 1.037971,
+      "blended_change_pct": -0.5
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-18",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-20261214",
+      "model_id": "deepseek/deepseek-v4.1-flash-1214",
+      "model_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.034,
+      "new_prompt_per_1m": 0.15,
+      "previous_completion_per_1m": 0.55,
+      "new_completion_per_1m": 0.6,
+      "previous_blended_75_25_per_1m": 0.163,
+      "new_blended_75_25_per_1m": 0.2625,
+      "blended_change_pct": 61.04
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-18",
+      "canonical_slug": "google/gemma-4-26b-a4b-it-20260403",
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "model_name": "Google: Gemma 4 26B A4B",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.032878,
+      "new_prompt_per_1m": 0.05625,
+      "previous_completion_per_1m": 0.120553,
+      "new_completion_per_1m": 0.16875,
+      "previous_blended_75_25_per_1m": 0.054797,
+      "new_blended_75_25_per_1m": 0.084375,
+      "blended_change_pct": 53.98
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-05",
+      "canonical_slug": "openai/gpt-oss-120b",
+      "model_id": "openai/gpt-oss-120b",
+      "model_name": "OpenAI: gpt-oss-120b",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.09,
+      "new_prompt_per_1m": 0.037,
+      "previous_completion_per_1m": 0.36,
+      "new_completion_per_1m": 0.17,
+      "previous_blended_75_25_per_1m": 0.1575,
+      "new_blended_75_25_per_1m": 0.07025,
+      "blended_change_pct": -55.4
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-12",
+      "canonical_slug": "qwen/qwen3.5-9b-20260310",
+      "model_id": "qwen/qwen3.5-9b",
+      "model_name": "Qwen: Qwen3.5-9B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.085,
+      "new_prompt_per_1m": 0.049,
+      "previous_completion_per_1m": 0.125,
+      "new_completion_per_1m": 0.072,
+      "previous_blended_75_25_per_1m": 0.095,
+      "new_blended_75_25_per_1m": 0.05475,
+      "blended_change_pct": -42.37
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-18",
+      "canonical_slug": "qwen/qwen3.8-27b-20260814",
+      "model_id": "qwen/qwen3.8-27b",
+      "model_name": "Qwen: Qwen3.8 27B",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.04,
+      "new_prompt_per_1m": 0.06,
+      "previous_completion_per_1m": 1.35,
+      "new_completion_per_1m": 1.96,
+      "previous_blended_75_25_per_1m": 0.3675,
+      "new_blended_75_25_per_1m": 0.535,
+      "blended_change_pct": 45.58
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-18",
+      "canonical_slug": "qwen/qwen4-35b-a3b-20261203",
+      "model_id": "qwen/qwen4-35b-a3b",
+      "model_name": "Qwen: Qwen4 35B A3B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.06,
+      "new_prompt_per_1m": 0.02,
+      "previous_completion_per_1m": 0.36,
+      "new_completion_per_1m": 0.15,
+      "previous_blended_75_25_per_1m": 0.135,
+      "new_blended_75_25_per_1m": 0.0525,
+      "blended_change_pct": -61.11
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-18",
+      "canonical_slug": "z-ai/glm-4.7-20251222",
+      "model_id": "z-ai/glm-4.7",
+      "model_name": "Z.ai: GLM 4.7",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.6,
+      "new_prompt_per_1m": 0.4,
+      "previous_completion_per_1m": 2.2,
+      "new_completion_per_1m": 1.75,
+      "previous_blended_75_25_per_1m": 1.0,
+      "new_blended_75_25_per_1m": 0.7375,
+      "blended_change_pct": -26.25
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "z-ai/glm-5-20260211",
+      "model_id": "z-ai/glm-5",
+      "model_name": "Z.ai: GLM 5",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 1.0,
+      "new_prompt_per_1m": 0.6,
+      "previous_completion_per_1m": 3.2,
+      "new_completion_per_1m": 1.92,
+      "previous_blended_75_25_per_1m": 1.55,
+      "new_blended_75_25_per_1m": 0.93,
+      "blended_change_pct": -40.0
+    },
+    {
+      "date": "2026-12-19",
+      "previous_date": "2026-12-17",
+      "canonical_slug": "z-ai/glm-5.1-20260406",
+      "model_id": "z-ai/glm-5.1",
+      "model_name": "Z.ai: GLM 5.1",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 1.4,
+      "new_prompt_per_1m": 0.94,
+      "previous_completion_per_1m": 4.4,
+      "new_completion_per_1m": 2.95,
+      "previous_blended_75_25_per_1m": 2.15,
+      "new_blended_75_25_per_1m": 1.4425,
+      "blended_change_pct": -32.91
+    },
     {
       "date": "2026-12-18",
       "previous_date": "2026-12-16",
