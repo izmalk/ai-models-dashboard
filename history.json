@@ -1016,10 +1016,10 @@
         },
         {
           "date": "2026-12-23",
-          "prompt_per_1m": 0.15,
-          "completion_per_1m": 0.6,
-          "input_cache_read_per_1m": 0.003,
-          "blended_75_25_per_1m": 0.2625
+          "prompt_per_1m": 0.02,
+          "completion_per_1m": 0.1,
+          "input_cache_read_per_1m": 0.018,
+          "blended_75_25_per_1m": 0.04
         }
       ]
     },
@@ -4931,14 +4931,14 @@
       "canonical_slug": "deepseek/deepseek-v4.1-flash-20261214",
       "model_id": "deepseek/deepseek-v4.1-flash-1214",
       "model_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-      "event_type": "price_increase",
+      "event_type": "price_decrease",
       "previous_prompt_per_1m": 0.034,
-      "new_prompt_per_1m": 0.15,
+      "new_prompt_per_1m": 0.02,
       "previous_completion_per_1m": 0.46,
-      "new_completion_per_1m": 0.6,
+      "new_completion_per_1m": 0.1,
       "previous_blended_75_25_per_1m": 0.1405,
-      "new_blended_75_25_per_1m": 0.2625,
-      "blended_change_pct": 86.83
+      "new_blended_75_25_per_1m": 0.04,
+      "blended_change_pct": -71.53
     },
     {
       "date": "2026-12-23",
