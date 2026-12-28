@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_date": "2026-12-27",
+  "updated_date": "2026-12-28",
   "series": {
     "anthropic/claude-4.1-opus-20250805": {
       "canonical_slug": "anthropic/claude-4.1-opus-20250805",
@@ -1724,6 +1724,13 @@
           "completion_per_1m": 0.16875,
           "input_cache_read_per_1m": 0.028125,
           "blended_75_25_per_1m": 0.084375
+        },
+        {
+          "date": "2026-12-28",
+          "prompt_per_1m": 0.075,
+          "completion_per_1m": 0.225,
+          "input_cache_read_per_1m": 0.0375,
+          "blended_75_25_per_1m": 0.1125
         }
       ]
     },
@@ -1753,6 +1760,13 @@
           "completion_per_1m": 0.116,
           "input_cache_read_per_1m": 0.034,
           "blended_75_25_per_1m": 0.08075
+        },
+        {
+          "date": "2026-12-28",
+          "prompt_per_1m": 0.08,
+          "completion_per_1m": 0.133,
+          "input_cache_read_per_1m": 0.04,
+          "blended_75_25_per_1m": 0.09325
         }
       ]
     },
@@ -1973,6 +1987,13 @@
           "completion_per_1m": 0.6,
           "input_cache_read_per_1m": 0.015,
           "blended_75_25_per_1m": 0.2625
+        },
+        {
+          "date": "2026-12-28",
+          "prompt_per_1m": 0.075,
+          "completion_per_1m": 0.3,
+          "input_cache_read_per_1m": 0.0075,
+          "blended_75_25_per_1m": 0.13125
         }
       ]
     },
@@ -4428,6 +4449,13 @@
           "completion_per_1m": 2.3,
           "input_cache_read_per_1m": 0.02,
           "blended_75_25_per_1m": 0.605
+        },
+        {
+          "date": "2026-12-28",
+          "prompt_per_1m": 0.06,
+          "completion_per_1m": 1.96,
+          "input_cache_read_per_1m": 0.059,
+          "blended_75_25_per_1m": 0.535
         }
       ]
     },
@@ -5150,6 +5178,66 @@
     }
   },
   "events": [
+    {
+      "date": "2026-12-28",
+      "previous_date": "2026-12-26",
+      "canonical_slug": "google/gemma-4-26b-a4b-it-20260403",
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "model_name": "Google: Gemma 4 26B A4B",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.05625,
+      "new_prompt_per_1m": 0.075,
+      "previous_completion_per_1m": 0.16875,
+      "new_completion_per_1m": 0.225,
+      "previous_blended_75_25_per_1m": 0.084375,
+      "new_blended_75_25_per_1m": 0.1125,
+      "blended_change_pct": 33.33
+    },
+    {
+      "date": "2026-12-28",
+      "previous_date": "2026-12-26",
+      "canonical_slug": "google/gemma-4-31b-it-20260402",
+      "model_id": "google/gemma-4-31b-it",
+      "model_name": "Google: Gemma 4 31B",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.069,
+      "new_prompt_per_1m": 0.08,
+      "previous_completion_per_1m": 0.116,
+      "new_completion_per_1m": 0.133,
+      "previous_blended_75_25_per_1m": 0.08075,
+      "new_blended_75_25_per_1m": 0.09325,
+      "blended_change_pct": 15.48
+    },
+    {
+      "date": "2026-12-28",
+      "previous_date": "2026-12-24",
+      "canonical_slug": "minimax/minimax-m3.1-flash-20261019",
+      "model_id": "minimax/minimax-m3.1-flash",
+      "model_name": "MiniMax: MiniMax M3.1 Flash",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.15,
+      "new_prompt_per_1m": 0.075,
+      "previous_completion_per_1m": 0.6,
+      "new_completion_per_1m": 0.3,
+      "previous_blended_75_25_per_1m": 0.2625,
+      "new_blended_75_25_per_1m": 0.13125,
+      "blended_change_pct": -50.0
+    },
+    {
+      "date": "2026-12-28",
+      "previous_date": "2026-12-27",
+      "canonical_slug": "qwen/qwen3.8-27b-20260814",
+      "model_id": "qwen/qwen3.8-27b",
+      "model_name": "Qwen: Qwen3.8 27B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.04,
+      "new_prompt_per_1m": 0.06,
+      "previous_completion_per_1m": 2.3,
+      "new_completion_per_1m": 1.96,
+      "previous_blended_75_25_per_1m": 0.605,
+      "new_blended_75_25_per_1m": 0.535,
+      "blended_change_pct": -11.57
+    },
     {
       "date": "2026-12-27",
       "previous_date": "2026-12-26",
