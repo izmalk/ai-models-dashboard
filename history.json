@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_date": "2027-01-01",
+  "updated_date": "2027-01-02",
   "series": {
     "anthropic/claude-4.1-opus-20250805": {
       "canonical_slug": "anthropic/claude-4.1-opus-20250805",
@@ -969,6 +969,13 @@
           "completion_per_1m": 0.59,
           "input_cache_read_per_1m": 0.002,
           "blended_75_25_per_1m": 0.245
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 0.05,
+          "completion_per_1m": 0.24,
+          "input_cache_read_per_1m": 0.024,
+          "blended_75_25_per_1m": 0.0975
         }
       ]
     },
@@ -1808,6 +1815,13 @@
           "completion_per_1m": 0.221,
           "input_cache_read_per_1m": 0.02275,
           "blended_75_25_per_1m": 0.089375
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 0.032878,
+          "completion_per_1m": 0.120553,
+          "input_cache_read_per_1m": 0.009225,
+          "blended_75_25_per_1m": 0.054797
         }
       ]
     },
@@ -1872,6 +1886,13 @@
           "completion_per_1m": 0.132,
           "input_cache_read_per_1m": 0.039,
           "blended_75_25_per_1m": 0.09225
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 0.083,
+          "completion_per_1m": 0.14,
+          "input_cache_read_per_1m": 0.042,
+          "blended_75_25_per_1m": 0.09725
         }
       ]
     },
@@ -1909,6 +1930,13 @@
           "completion_per_1m": 0.04,
           "input_cache_read_per_1m": null,
           "blended_75_25_per_1m": 0.025
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 0.05,
+          "completion_per_1m": 0.08,
+          "input_cache_read_per_1m": 0.025,
+          "blended_75_25_per_1m": 0.0575
         }
       ]
     },
@@ -2211,6 +2239,13 @@
           "completion_per_1m": 0.24,
           "input_cache_read_per_1m": 0.01,
           "blended_75_25_per_1m": 0.123
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 0.168,
+          "completion_per_1m": 0.48,
+          "input_cache_read_per_1m": 0.02,
+          "blended_75_25_per_1m": 0.246
         }
       ]
     },
@@ -2226,6 +2261,13 @@
           "completion_per_1m": 0.12,
           "input_cache_read_per_1m": 0.005,
           "blended_75_25_per_1m": 0.0615
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 0.084,
+          "completion_per_1m": 0.24,
+          "input_cache_read_per_1m": 0.01,
+          "blended_75_25_per_1m": 0.123
         }
       ]
     },
@@ -2278,6 +2320,13 @@
           "completion_per_1m": 1.5,
           "input_cache_read_per_1m": null,
           "blended_75_25_per_1m": 0.75
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 0.5,
+          "completion_per_1m": 1.5,
+          "input_cache_read_per_1m": 0.05,
+          "blended_75_25_per_1m": 0.75
         }
       ]
     },
@@ -2307,6 +2356,13 @@
           "prompt_per_1m": 1.5,
           "completion_per_1m": 7.5,
           "input_cache_read_per_1m": null,
+          "blended_75_25_per_1m": 3.0
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 1.5,
+          "completion_per_1m": 7.5,
+          "input_cache_read_per_1m": 0.15,
           "blended_75_25_per_1m": 3.0
         }
       ]
@@ -3844,6 +3900,13 @@
           "completion_per_1m": 0.28,
           "input_cache_read_per_1m": null,
           "blended_75_25_per_1m": 0.1225
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 0.15,
+          "completion_per_1m": 0.6,
+          "input_cache_read_per_1m": null,
+          "blended_75_25_per_1m": 0.2625
         }
       ]
     },
@@ -5109,6 +5172,13 @@
           "completion_per_1m": 6.2,
           "input_cache_read_per_1m": 0.312,
           "blended_75_25_per_1m": 3.0125
+        },
+        {
+          "date": "2027-01-02",
+          "prompt_per_1m": 1.19,
+          "completion_per_1m": 3.74,
+          "input_cache_read_per_1m": 0.6,
+          "blended_75_25_per_1m": 1.8275
         }
       ]
     },
@@ -5353,6 +5423,156 @@
     }
   },
   "events": [
+    {
+      "date": "2027-01-02",
+      "previous_date": "2027-01-01",
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
+      "model_id": "deepseek/deepseek-v4.1-flash",
+      "model_name": "DeepSeek: DeepSeek V4.1 Flash",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.13,
+      "new_prompt_per_1m": 0.05,
+      "previous_completion_per_1m": 0.59,
+      "new_completion_per_1m": 0.24,
+      "previous_blended_75_25_per_1m": 0.245,
+      "new_blended_75_25_per_1m": 0.0975,
+      "blended_change_pct": -60.2
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2026-12-30",
+      "canonical_slug": "google/gemma-4-26b-a4b-it-20260403",
+      "model_id": "google/gemma-4-26b-a4b-it",
+      "model_name": "Google: Gemma 4 26B A4B",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 0.0455,
+      "new_prompt_per_1m": 0.032878,
+      "previous_completion_per_1m": 0.221,
+      "new_completion_per_1m": 0.120553,
+      "previous_blended_75_25_per_1m": 0.089375,
+      "new_blended_75_25_per_1m": 0.054797,
+      "blended_change_pct": -38.69
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2027-01-01",
+      "canonical_slug": "google/gemma-4-31b-it-20260402",
+      "model_id": "google/gemma-4-31b-it",
+      "model_name": "Google: Gemma 4 31B",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.079,
+      "new_prompt_per_1m": 0.083,
+      "previous_completion_per_1m": 0.132,
+      "new_completion_per_1m": 0.14,
+      "previous_blended_75_25_per_1m": 0.09225,
+      "new_blended_75_25_per_1m": 0.09725,
+      "blended_change_pct": 5.42
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2026-12-24",
+      "canonical_slug": "meta-llama/llama-3.1-8b-instruct",
+      "model_id": "meta-llama/llama-3.1-8b-instruct",
+      "model_name": "Meta: Llama 3.1 8B Instruct",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.02,
+      "new_prompt_per_1m": 0.05,
+      "previous_completion_per_1m": 0.04,
+      "new_completion_per_1m": 0.08,
+      "previous_blended_75_25_per_1m": 0.025,
+      "new_blended_75_25_per_1m": 0.0575,
+      "blended_change_pct": 130.0
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2026-12-18",
+      "canonical_slug": "mistralai/mistral-5-flash-20261217",
+      "model_id": "mistralai/mistral-5-flash",
+      "model_name": "Mistral: Mistral 5 Flash",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.084,
+      "new_prompt_per_1m": 0.168,
+      "previous_completion_per_1m": 0.24,
+      "new_completion_per_1m": 0.48,
+      "previous_blended_75_25_per_1m": 0.123,
+      "new_blended_75_25_per_1m": 0.246,
+      "blended_change_pct": 100.0
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2026-12-18",
+      "canonical_slug": "mistralai/mistral-5-nano-20261217",
+      "model_id": "mistralai/mistral-5-nano",
+      "model_name": "Mistral: Mistral 5 Nano",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.042,
+      "new_prompt_per_1m": 0.084,
+      "previous_completion_per_1m": 0.12,
+      "new_completion_per_1m": 0.24,
+      "previous_blended_75_25_per_1m": 0.0615,
+      "new_blended_75_25_per_1m": 0.123,
+      "blended_change_pct": 100.0
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2026-12-27",
+      "canonical_slug": "mistralai/mistral-large-2512",
+      "model_id": "mistralai/mistral-large-2512",
+      "model_name": "Mistral: Mistral Large 3 2512",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.5,
+      "new_prompt_per_1m": 0.5,
+      "previous_completion_per_1m": 1.5,
+      "new_completion_per_1m": 1.5,
+      "previous_blended_75_25_per_1m": 0.75,
+      "new_blended_75_25_per_1m": 0.75,
+      "blended_change_pct": 0.0
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2026-12-01",
+      "canonical_slug": "mistralai/mistral-medium-3.5-20260430",
+      "model_id": "mistralai/mistral-medium-3-5",
+      "model_name": "Mistral: Mistral Medium 3.5",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 1.5,
+      "new_prompt_per_1m": 1.5,
+      "previous_completion_per_1m": 7.5,
+      "new_completion_per_1m": 7.5,
+      "previous_blended_75_25_per_1m": 3.0,
+      "new_blended_75_25_per_1m": 3.0,
+      "blended_change_pct": 0.0
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2026-12-29",
+      "canonical_slug": "qwen/qwen3-coder-30b-a3b-instruct",
+      "model_id": "qwen/qwen3-coder-30b-a3b-instruct",
+      "model_name": "Qwen: Qwen3 Coder 30B A3B Instruct",
+      "event_type": "price_increase",
+      "previous_prompt_per_1m": 0.07,
+      "new_prompt_per_1m": 0.15,
+      "previous_completion_per_1m": 0.28,
+      "new_completion_per_1m": 0.6,
+      "previous_blended_75_25_per_1m": 0.1225,
+      "new_blended_75_25_per_1m": 0.2625,
+      "blended_change_pct": 114.29
+    },
+    {
+      "date": "2027-01-02",
+      "previous_date": "2026-12-27",
+      "canonical_slug": "z-ai/glm-5.1-20260406",
+      "model_id": "z-ai/glm-5.1",
+      "model_name": "Z.ai: GLM 5.1",
+      "event_type": "price_decrease",
+      "previous_prompt_per_1m": 1.95,
+      "new_prompt_per_1m": 1.19,
+      "previous_completion_per_1m": 6.2,
+      "new_completion_per_1m": 3.74,
+      "previous_blended_75_25_per_1m": 3.0125,
+      "new_blended_75_25_per_1m": 1.8275,
+      "blended_change_pct": -39.34
+    },
     {
       "date": "2027-01-01",
       "previous_date": "2026-12-31",
